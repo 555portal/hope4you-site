@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Christmas 2026 carols nights and church services in Sydney: dates, times and venues at welcoming churches. Free to attend, and we can help you go.">
+<link rel="canonical" href="https://hope4you.au/sydney/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hope4you.au/sydney/">
+<meta property="og:title" content="Carols and Christmas services in Sydney">
+<meta property="og:description" content="Find a carols night or Christmas service in Sydney this year. Search by suburb or postcode.">
+<meta property="og:image" content="https://hope4you.au/ads/carols-square.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-GTD9XWH7EC"></script>
+<script src="/analytics.js"></script>
+<script>window.INITIAL_CITY="Sydney";</script>
+<title>Carols and Christmas services in Sydney 2026 | Hope For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: a candlelit evergreen band with the search, then a single column of service cards grouped by date. */
+:root{
+  --bg:#f6f8f5; --surface:#ffffff; --ink:#14261f; --muted:#56685f; --line:#dbe3dd;
+  --pine:#16392f; --pine-ink:#f3efe2; --gold:#d9a441; --gold-soft:#f6e8c8; --berry:#a3243b; --berry-ink:#ffffff;
+  --chip:#eaf0ec; --chip-on:#16392f; --chip-on-ink:#f3efe2;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0c1915; --surface:#13241e; --ink:#eef2ec; --muted:#a3b3aa; --line:#24382f;
+  --pine:#0a1411; --pine-ink:#f3efe2; --gold:#e8b75a; --gold-soft:#3a3020; --berry:#d2445e; --berry-ink:#ffffff;
+  --chip:#1b2f28; --chip-on:#e8b75a; --chip-on-ink:#14261f; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0c1915; --surface:#13241e; --ink:#eef2ec; --muted:#a3b3aa; --line:#24382f;
+  --pine:#0a1411; --pine-ink:#f3efe2; --gold:#e8b75a; --gold-soft:#3a3020; --berry:#d2445e; --berry-ink:#ffffff;
+  --chip:#1b2f28; --chip-on:#e8b75a; --chip-on-ink:#14261f; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.hero{background:var(--pine);color:var(--pine-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.25rem);padding-bottom:2rem;position:relative;overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.1rem);line-height:1.05;margin:.4rem 0 .6rem;text-wrap:balance}
+.lede{max-width:34rem;margin:0 0 1.25rem;color:var(--pine-ink);opacity:.88}
+.search{display:flex;gap:8px;flex-wrap:wrap}
+.search input{flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:.8rem 1rem;border-radius:12px;border:2px solid transparent;background:#fffdf7;color:#14261f}
+.search input:focus{outline:none;border-color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.chip{font:inherit;font-size:13px;font-weight:500;padding:.35rem .8rem;border-radius:999px;border:1px solid rgba(243,239,226,.35);background:transparent;color:var(--pine-ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);color:#14261f;border-color:var(--gold)}
+.chip:focus-visible,.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+main{padding-block:1.5rem 3rem}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
+.count{color:var(--muted);font-size:14px;margin:0}
+.kinds{display:flex;gap:6px;flex-wrap:wrap}
+.kinds .chip{border-color:var(--line);color:var(--ink);background:var(--chip)}
+.kinds .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
+.day{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:1.6rem 0 .6rem;display:flex;align-items:center;gap:10px}
+.day::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{display:grid;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:6px;min-width:0}
+.card h3{margin:0;font-family:var(--display);font-weight:600;font-size:1.1rem;line-height:1.25}
+.org{margin:0;color:var(--muted);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;margin:2px 0 0}
+.meta span{min-width:0}
+.time{font-weight:600}
+.note{font-size:13px;color:var(--muted);margin:0}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;letter-spacing:.04em;padding:2px 8px;border-radius:6px;background:var(--gold-soft);color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;align-items:center}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:.55rem 1rem;border-radius:10px;border:none;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn-go{background:var(--berry);color:var(--berry-ink)}
+.btn-ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.small{font-size:13px;color:var(--muted)}
+.small a{color:inherit}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:20px;text-align:center}
+.help{margin-top:2.5rem;background:var(--pine);color:var(--pine-ink);border-radius:16px;padding:20px}
+.help h2{font-family:var(--display);margin:0 0 .4rem;font-size:1.35rem}
+.help p{margin:0 0 .9rem;opacity:.9}
+.talk{margin:0 0 1.25rem;display:grid;gap:10px}
+.talk-label{margin:0;font-weight:600;color:var(--gold);font-size:14px}
+.talk-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn-chat{font-size:16px;padding:.8rem 1.2rem;border-radius:12px;flex:1 1 200px;justify-content:center;color:#fff}
+.btn-chat svg{width:20px;height:20px;flex:none}
+.btn-fb{background:#0866ff}
+.btn-ig{background:linear-gradient(45deg,#f09433,#dc2743 45%,#bc1888)}
+.btn-chat:hover{filter:brightness(1.08)}
+.chatbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--pine);color:var(--pine-ink);border-top:2px solid var(--gold);padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.18)}
+.chatbar-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chatbar p{margin:0;font-weight:600;flex:1 1 180px;font-size:14px}
+.chatbar .btn-chat{flex:0 1 auto;font-size:14px;padding:.55rem .9rem}
+body{padding-bottom:110px}
+@media (max-width:520px){.chatbar p{flex-basis:100%}.chatbar .btn-chat{flex:1 1 0}}
+footer{color:var(--muted);font-size:12.5px;padding-block:0 2.5rem}
+footer p{margin:.3rem 0;max-width:42rem}
+@media (prefers-reduced-motion:reduce){.hero canvas{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="eyebrow">Hope For You · Christmas 2026</p>
+    <h1>Carols nights and Christmas services in Sydney</h1>
+    <p class="lede">Churches across Australia are opening their doors this Christmas. Search your city, suburb or postcode, and if you'd like, we'll help you go.</p>
+    <div class="talk">
+      <p class="talk-label">Want to talk to a real person? Our team is here to chat.</p>
+      <div class="talk-row"><a class="btn btn-chat btn-fb" href="https://m.me/hopeforyouau?ref=xmas26-hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.8 1.2 5.2 3.2 6.9V22l3.4-1.9c1 .3 2.2.4 3.4.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>Chat on Messenger</a><a class="btn btn-chat btn-ig" href="https://ig.me/m/hopeforyouau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Chat on Instagram</a></div>
+    </div>
+    <form class="search" id="searchForm" role="search">
+      <label for="q" class="sr" style="position:absolute;left:-9999px">City, suburb or postcode</label>
+      <input id="q" type="search" placeholder="City, suburb or postcode" autocomplete="postal-code">
+    </form>
+    <div class="chips" id="cities" aria-label="Choose a city"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="bar">
+    <p class="count" id="count" aria-live="polite"></p>
+    <div class="kinds" id="kinds" aria-label="Type of service"></div>
+  </div>
+  <div id="results"></div>
+
+  <section class="help" id="chat">
+    <h2>Not sure where to go? Chat with us</h2>
+    <p>Talk to a real person from Hope For You. We'll find a welcoming church near you and can let them know you're coming.</p>
+    <div class="talk-row"><a class="btn btn-chat btn-fb" href="https://m.me/hopeforyouau?ref=xmas26-help" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.8 1.2 5.2 3.2 6.9V22l3.4-1.9c1 .3 2.2.4 3.4.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>Chat on Messenger</a><a class="btn btn-chat btn-ig" href="https://ig.me/m/hopeforyouau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Chat on Instagram</a></div>
+    <div class="actions" id="helpActions"></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Times are local to each city and come from each church's or organiser's own page. Please check the linked page before you go, as details can change.</p>
+  <p>Hope For You is a ministry of Media Impact International. If you choose "Help me go" or one of the chat buttons, you'll start a Facebook Messenger or Instagram chat with our team. We only use what you share to help you find and attend a service.</p>
+</footer>
+
+<div class="chatbar" role="complementary" aria-label="Chat with our team">
+  <div class="chatbar-in">
+    <p>💬 Talk to someone from our team</p>
+    <a class="btn btn-chat btn-fb" href="https://m.me/hopeforyouau?ref=xmas26-bar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.8 1.2 5.2 3.2 6.9V22l3.4-1.9c1 .3 2.2.4 3.4.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>Messenger</a>
+    <a class="btn btn-chat btn-ig" href="https://ig.me/m/hopeforyouau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+  </div>
+</div>
+
+<script>
+/* ---- Settings: fill these in before sharing the page publicly ---- */
+const MESSENGER_URL = "https://m.me/hopeforyouau";   // e.g. the Hope For You page's m.me link
+const FORM_URL = "";        // optional Google Form for people without Messenger
+/* Listings: kept in step with the Christmas 2026 services sheet. */
+const SERVICES = [
+["Sydney","2026-12-13","4.30pm, 6.30pm","Christmas carols","Hillsong City","Pentecostal","Waterloo Campus, 188 Young Street","Waterloo","Confirmed","","https://hillsong.com/australia/carols/"],
+["Sydney","2026-12-13","4pm, 7pm","Christmas carols","Hillsong Sydney Greater West","Pentecostal","125 Coreen Avenue","Penrith","Confirmed","","https://hillsong.com/australia/carols/"],
+["Sydney","2026-12-13","7pm","Carols at the Concourse","Hillsong North Shore with local churches","Multi-church","The Concourse Steps, 409 Victoria Avenue","Chatswood","Confirmed","","https://hillsong.com/australia/carols/"],
+["Sydney","2026-12-13","Activities 5pm, carols 6.30pm","Christmas Carols Feast","Toongabbie Anglican Church","Anglican","46 Binalong Road","Pendle Hill","Confirmed","Free food from 5.30pm","https://www.tac.church/christmas"],
+["Sydney","2026-12-19","1pm to 11pm","Carols in The Domain","The Salvation Army","Salvation Army","The Domain, Royal Botanic Garden","Sydney CBD","Confirmed","Sydney's biggest carols night","https://www.botanicgardens.org.au/whats-on/salvation-armys-carols-domain"],
+["Sydney","2026-12-19","1pm, 4pm, 7pm","Carols & Christmas Festival","Hillsong Hills Campus","Pentecostal","1-9 Solent Circuit","Norwest","Confirmed","Also Sun 20 Dec at 1pm, 4pm, 7pm","https://hillsong.com/australia/carols/"],
+["Sydney","2026-12-24","4pm kids, 7.30pm candlelight, 11pm late carols","Christmas Eve carols","Christ Church St Ives","Anglican","1 Cowan Road","St Ives","Check","","https://www.christchurch.com.au/christmas"],
+["Sydney","2026-12-24","9pm","Christmas Eve","Toongabbie Anglican Church","Anglican","46 Binalong Road","Pendle Hill","Confirmed","","https://www.tac.church/christmas"],
+["Sydney","2026-12-25","9am","Christmas Day","Christ Church St Ives","Anglican","1 Cowan Road","St Ives","Check","","https://www.christchurch.com.au/christmas"],
+["Sydney","2026-12-25","8am traditional, 9.30am all ages","Christmas Day","Toongabbie Anglican Church","Anglican","46 Binalong Road","Pendle Hill","Confirmed","","https://www.tac.church/christmas"],
+["Melbourne","2026-12-13","4pm","Christmas Carol Service","St Paul's Cathedral","Anglican","Cnr Flinders St and Swanston St","Melbourne CBD","Confirmed","","https://cathedral.org.au/christmas/"],
+["Melbourne","2026-12-19","Shows 2pm, 3.30pm, 5pm","Christmas at Crossway show and festival","Crossway Baptist Church","Baptist","2 Vision Drive","Burwood East","Confirmed","Also Sun 20 Dec at 8.45am, 10.15am, 11.45am","https://www.crossway.org.au/christmas-church-service-times-melbourne/"],
+["Melbourne","2026-12-20","3pm, 6pm","Carols & Street Festival","Hillsong Melbourne","Pentecostal","Festival Hall, 300 Dudley Street","West Melbourne","Confirmed","","https://hillsong.com/australia/carols/"],
+["Melbourne","2026-12-24","Gates 4pm, main event 8pm","Carols by Candlelight","Vision Australia","Community","Sidney Myer Music Bowl, Linlithgow Avenue","Melbourne CBD","Confirmed","Ticketed","https://carols.visionaustralia.org/tickets"],
+["Melbourne","2026-12-24","6pm","Christmas Eve","Crossway Baptist Church","Baptist","2 Vision Drive","Burwood East","Confirmed","","https://www.crossway.org.au/christmas-church-service-times-melbourne/"],
+["Melbourne","2026-12-24","3pm children's, 6pm carols, 11pm midnight","Christmas Eve services","St Paul's Cathedral","Anglican","Cnr Flinders St and Swanston St","Melbourne CBD","Confirmed","","https://cathedral.org.au/christmas/"],
+["Melbourne","2026-12-25","9am","Christmas Day","Crossway Baptist Church","Baptist","2 Vision Drive","Burwood East","Confirmed","","https://www.crossway.org.au/christmas-church-service-times-melbourne/"],
+["Melbourne","2026-12-25","8am, 10am","Christmas Day","St Paul's Cathedral","Anglican","Cnr Flinders St and Swanston St","Melbourne CBD","Confirmed","","https://cathedral.org.au/christmas/"],
+["Melbourne","2026-12-13","6pm to 7.30pm","The Gift: A Christmas Celebration","Bayside Church","Pentecostal","99-101 Argus Street","Cheltenham","Check","","https://baysidechurch.com.au/events/page/4"],
+["Melbourne","2026-12-24","6pm","Christmas Eve Service","Bayside Church","Pentecostal","99-101 Argus Street","Cheltenham","Check","Carols and a Christmas message","https://baysidechurch.com.au/events/page/4"],
+["Melbourne",null,"","Christmas services","Planetshakers City Campus","Pentecostal","400 City Road","Southbank","TBA","","https://www2.planetshakers.com/church/melbourne-city-campus"],
+["Brisbane","2026-12-05","Gates 4pm, main show 7pm","Lord Mayor's Christmas Carols","Brisbane City Council","Community","Riverstage, Gardens Point Road","Brisbane City","Confirmed","Sold out. Free livestream at Roma Street Parkland","https://www.brisbane.qld.gov.au/events/lord-mayor-s-christmas-carols-2026/212368519"],
+["Brisbane","2026-12-05","Gates 6pm, from 7pm","Lord Mayor's Christmas Carols livestream","Brisbane City Council","Community","Amphitheatre, Roma Street Parkland","Brisbane City","Confirmed","Free","https://www.brisbane.qld.gov.au/events/lord-mayors-christmas-carols-livestream/212358135"],
+["Brisbane","2026-12-06","2pm, 5pm","Christmas carols","Hillsong Greater Springfield","Pentecostal","90 Parklands Drive","Springfield Lakes","Confirmed","","https://hillsong.com/australia/carols/"],
+["Brisbane","2026-12-11","7pm","Carols & Family Festival","Hillsong Brisbane Central","Pentecostal","16 Rover Street","Mount Gravatt","Confirmed","Also Sat 12 and Sun 13 Dec","https://hillsong.com/australia/carols/"],
+["Brisbane","2026-12-19","5pm","Echoes of Christmas","St Andrew's Uniting Church","Uniting","299 Ann Street","Brisbane City","Confirmed","Ticketed concert","https://www.brisbane.qld.gov.au/events/echoes-of-christmas-2026/213244987"],
+["Brisbane","2026-12-24","7pm","Christmas Eve Carols Service","Hillsong Brisbane City","Pentecostal","346 George Street","Brisbane City","Confirmed","Free tickets","https://hillsong.com/australia/brisbane-city/"],
+["Brisbane","2026-12-25","Morning, check time","Christmas Day","Hillsong Brisbane City","Pentecostal","346 George Street","Brisbane City","Check","","https://hillsong.com/australia/brisbane-city/"],
+["Sunshine Coast","2026-12-05","4pm, 6.30pm","Carols Spectacular","Calvary Christian Church","Pentecostal","212 Crosby Hill Road","Tanawha","Confirmed","Also Sun 6 Dec. $5 refundable tickets","https://calvarycc.global/christmas-sunshine-coast"],
+["Sunshine Coast","2026-12-24","6pm","Christmas Eve","Calvary Christian Church","Pentecostal","212 Crosby Hill Road","Tanawha","Confirmed","","https://calvarycc.global/christmas-sunshine-coast"],
+["Sunshine Coast","2026-12-25","9am","Christmas Day","Calvary Christian Church","Pentecostal","212 Crosby Hill Road","Tanawha","Confirmed","","https://calvarycc.global/christmas-sunshine-coast"],
+["Perth","2026-12-13","4pm, 6pm","Carols & Family Festival","Hillsong Perth","Pentecostal","The Octagon Theatre UWA, 35 Stirling Highway","Crawley","Confirmed","","https://hillsong.com/australia/carols/"],
+["Perth","2026-12-20","5pm to 6.30pm","Carols in the Park","The Salvation Army Perth Fortress","Salvation Army","Hyde Park stage area, William Street","Highgate","Confirmed","Free","https://www.vincent.wa.gov.au/events/carols-in-the-park-hyde-park/3552"],
+["Perth",null,"","Carols in the City","True North Church","Pentecostal","Supreme Court Gardens","Perth CBD","TBA","","https://visitperth.com/events/carols-in-the-city-25"],
+["Perth",null,"","Christmas Day services","Kingdomcity Canning Vale","Pentecostal","3 Rangeview Place","Canning Vale","TBA","","https://newshub.medianet.com.au/2025/12/christmas-services-kingdomcity-church-canningvale/134504"],
+["Perth","2026-12-24","7pm","Lessons and Carols","Trinity Uniting Church","Uniting","72 St Georges Terrace","Perth CBD","Check","","https://unitingchurchwa.org.au/events/category/christmas/carols"],
+["Adelaide","2026-12-12","Gates 3pm, carols 8.30pm","St John Carols by Candlelight","St John Ambulance SA","Community","Elder Park, King William Road","Adelaide CBD","Confirmed","Free, fireworks 10.30pm","https://playandgo.com.au/adelaide-carols-by-candlelight/"],
+["Adelaide","2026-12-12","4pm","Kids & Families Costume Carols","Trinity Church Adelaide","Anglican","Barbara Hanrahan Lecture Theatre, 61-68 North Terrace","Adelaide CBD","Confirmed","","https://www.trinitycity.church/christmas"],
+["Adelaide","2026-12-20","9am, 10.45am, 6pm","Christmas Carol Service","Trinity Church Adelaide","Anglican","61-68 North Terrace (morning), 128 Hindley Street (evening)","Adelaide CBD","Confirmed","","https://www.trinitycity.church/christmas"],
+["Adelaide","2026-12-20","7pm","Nine Lessons and Carols","Christ Church North Adelaide","Anglican","62-72 Jeffcott Street","North Adelaide","Confirmed","","https://ccna.asn.au/christmas"],
+["Adelaide","2026-12-24","6pm","Christmas Eve Carols","Trinity Church Adelaide","Anglican","Barbara Hanrahan Lecture Theatre, 61-68 North Terrace","Adelaide CBD","Confirmed","","https://www.trinitycity.church/christmas"],
+["Adelaide","2026-12-24","3pm Messy Christmas, 11pm Midnight Mass","Christmas Eve","Christ Church North Adelaide","Anglican","62-72 Jeffcott Street","North Adelaide","Confirmed","","https://ccna.asn.au/christmas"],
+["Adelaide","2026-12-25","9am, 10.30am","Christmas Day","Trinity Church Adelaide","Anglican","Barbara Hanrahan Lecture Theatre, 61-68 North Terrace","Adelaide CBD","Confirmed","","https://www.trinitycity.church/christmas"],
+["Adelaide","2026-12-25","9am","Christmas Day","Christ Church North Adelaide","Anglican","62-72 Jeffcott Street","North Adelaide","Confirmed","","https://ccna.asn.au/christmas"],
+["Adelaide",null,"","Carols in the Park","City of Burnside","Community","Kensington Oval, 344 The Parade","Kensington","TBA","","https://southaustralia.com/products/adelaide/event/carols-in-the-park-2026"],
+["Adelaide",null,"","Carols and Christmas services","Futures Church","Pentecostal","113 Currie Street and 57 Darley Road","Adelaide CBD and Paradise","TBA","","https://australia.influencers.church/christmas-at-futures"],
+["Hobart","2026-12-05","Entertainment from 3pm, carols 6pm","Carols at John Turnbull","Lenah Valley Community Association","Community","John Turnbull Oval, 22 Creek Road","Lenah Valley","Confirmed","Free","https://www.hobartcity.com.au/Things-To-Do/Christmas/Christmas-carols/Carols-at-John-Turnbull"],
+["Hobart","2026-12-13","4pm, 6pm","Christmas carols","Hillsong Hobart","Pentecostal","52 Melville Street","Hobart CBD","Confirmed","","https://hillsong.com/australia/carols/"],
+["Hobart","2026-12-19","8pm to 9.30pm","Variety Carols by Candlelight","Variety Tasmania","Community","Tolosa Park, Tolosa Street","Glenorchy","Confirmed","Tickets $15","https://www.discovertasmania.com.au/things-to-do/festivals-and-events/variety-carols-by-candlelight"],
+["Hobart",null,"","Christmas carols","C3 Church Beyond","Pentecostal","64 Anglesea Street","South Hobart","TBA","","https://www.hobartcity.com.au/Things-To-Do/Christmas/Christmas-carols/Christmas-at-C3-Beyond"],
+["Hobart",null,"","Carols at the Cathedral","St David's Cathedral","Anglican","Cnr Murray and Macquarie Streets","Hobart CBD","TBA","","https://www.hobartcity.com.au/Things-To-Do/Christmas/Christmas-carols/Carols-at-St-Davids-Cathedral"],
+["Darwin","2026-12-06","6.30pm","City of Darwin Carols by Candlelight","City of Darwin","Community","George Brown Darwin Botanic Gardens Amphitheatre","The Gardens","Check","","https://allevents.in/darwin/city-of-darwin-carols-by-candlelight-2026/200030965187152"],
+["Darwin",null,"","Carol service and Christmas services","Christ Church Cathedral","Anglican","Christ Church Cathedral","Darwin City","TBA","","https://www.ntanglican.org.au/news/2024-christmas-in-the-nt-75kfl"],
+["Darwin",null,"","Christmas services","St Peter's Nightcliff","Anglican","St Peter's Anglican Church","Nightcliff","TBA","","https://www.ntanglican.org.au/news/2024-christmas-in-the-nt-75kfl"],
+["Darwin",null,"","Christmas services","Darwin Memorial Uniting Church","Uniting","78 Smith Street","Darwin City","TBA","","https://ns.uca.org.au/?p=78"],
+["Canberra","2026-12-05","Pre-show 6.30pm, carols 7pm","The Canberra Times Carols by Candlelight","Music for Canberra","Community","Stage 88, Commonwealth Park","Parkes","Confirmed","","https://events.humanitix.com/carols2026"],
+["Canberra","2026-12-20","9.30am Braddon, 6.30pm Belconnen","Christmas Sunday","Crossroads Christian Church","Pentecostal","Merici College Auditorium, Wise Street","Braddon","Check","","https://crossroads.org.au/christmas-in-canberra"],
+["Canberra","2026-12-24","5pm","Christmas Eve: The Clash of the Kings","Crossroads Christian Church","Pentecostal","Merici College Auditorium, Wise Street","Braddon","Check","","https://crossroads.org.au/christmas-in-canberra"],
+["Canberra","2026-12-25","9.30am","Christmas Day","Crossroads Christian Church","Pentecostal","Merici College Auditorium, Wise Street","Braddon","Check","","https://crossroads.org.au/christmas-in-canberra"]
+].map(([city,date,time,event,org,trad,venue,suburb,status,note,url],i)=>({id:i,city,date,time,event,org,trad,venue,suburb,status,note,url}));
+
+const CITIES=["Sydney","Melbourne","Brisbane","Perth","Adelaide","Hobart","Darwin","Canberra","Sunshine Coast"];
+const KINDS=[["all","All"],["carols","Carols"],["eve","Christmas Eve"],["day","Christmas Day"]];
+const state={city:null,kind:"all",q:""};
+if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
+
+function cityFromPostcode(pc){
+  const n=parseInt(pc,10); if(isNaN(n))return null;
+  if((n>=2600&&n<=2618)||(n>=2900&&n<=2920)) return "Canberra";
+  if(n>=800&&n<=999) return "Darwin";
+  if(n>=4550&&n<=4575) return "Sunshine Coast";
+  if(n>=1000&&n<=2999) return "Sydney";
+  if(n>=3000&&n<=3999) return "Melbourne";
+  if(n>=4000&&n<=4999) return "Brisbane";
+  if(n>=5000&&n<=5999) return "Adelaide";
+  if(n>=6000&&n<=6999) return "Perth";
+  if(n>=7000&&n<=7999) return "Hobart";
+  return null;
+}
+function kindOf(s){const k=[];if(/carol/i.test(s.event))k.push("carols");if(s.date&&s.date.endsWith("12-24"))k.push("eve");if(s.date&&s.date.endsWith("12-25"))k.push("day");return k;}
+const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function dayLabel(iso){const [y,m,d]=iso.split("-").map(Number);const wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();return DAYS[wd]+" "+d+" "+MONTHS[m-1];}
+
+function el(tag,props={},kids=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else e.setAttribute(k,v);}for(const c of [].concat(kids))if(c)e.append(c);return e;}
+function safeUrl(u){return /^https:\/\//.test(u)?u:null;}
+
+function goLink(s){
+  if(MESSENGER_URL){const ref=s?("xmas26-"+s.city+"-"+s.org).toLowerCase().replace(/[^a-z0-9]+/g,"-").slice(0,60):"xmas26-help";return MESSENGER_URL+(MESSENGER_URL.includes("?")?"&":"?")+"ref="+encodeURIComponent(ref);}
+  return FORM_URL||null;
+}
+
+function renderChips(){
+  const box=document.getElementById("cities");box.replaceChildren();
+  CITIES.forEach(c=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.city===c),text:c});b.onclick=()=>{state.city=state.city===c?null:c;state.q="";document.getElementById("q").value="";save();render();};box.append(b);});
+  const kb=document.getElementById("kinds");kb.replaceChildren();
+  KINDS.forEach(([k,l])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.kind===k),text:l});b.onclick=()=>{state.kind=k;render();};kb.append(b);});
+}
+function save(){try{localStorage.setItem("xmasFinder",JSON.stringify({city:state.city}));}catch(e){}}
+
+function matches(s){
+  if(s.date&&s.date<today)return false;
+  if(state.kind!=="all"&&!kindOf(s).includes(state.kind))return false;
+  const q=state.q.trim().toLowerCase();
+  if(q){
+    const pcCity=/^\d{3,4}$/.test(q)?cityFromPostcode(q):null;
+    if(pcCity) return s.city===pcCity;
+    return [s.city,s.suburb,s.venue,s.org,s.event].join(" ").toLowerCase().includes(q);
+  }
+  if(state.city) return s.city===state.city;
+  return true;
+}
+
+function card(s){
+  const kids=[];
+  if(s.status==="TBA") kids.push(el("span",{class:"tag",text:"Times coming soon"}));
+  kids.push(el("h3",{text:s.event}));
+  kids.push(el("p",{class:"org",text:s.org+" · "+s.trad}));
+  const meta=el("p",{class:"meta"});
+  if(s.time) meta.append(el("span",{class:"time",text:s.time}));
+  meta.append(el("span",{text:s.venue+", "+s.suburb}));
+  kids.push(meta);
+  if(s.note) kids.push(el("p",{class:"note",text:s.note}));
+  if(s.status==="Check") kids.push(el("p",{class:"note",text:"Please check the time on the church's page before you go."}));
+  const acts=el("div",{class:"actions"});
+  const g=goLink(s);
+  if(g) acts.append(el("a",{class:"btn btn-go",href:g,target:"_blank",rel:"noopener",text:"Help me go"}));
+  const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.venue+", "+s.suburb+", Australia");
+  acts.append(el("a",{class:"btn btn-ghost",href:maps,target:"_blank",rel:"noopener",text:"Map"}));
+  const u=safeUrl(s.url); if(u) acts.append(el("a",{class:"small",href:u,target:"_blank",rel:"noopener",text:"Details"}));
+  kids.push(acts);
+  return el("article",{class:"card"},kids);
+}
+
+function render(){
+  renderChips();
+  const list=SERVICES.filter(matches).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")||a.city.localeCompare(b.city));
+  const res=document.getElementById("results");res.replaceChildren();
+  const dated=list.filter(s=>s.date).length;
+  const where=state.q?("for “"+state.q.trim()+"”"):(state.city?("in "+state.city):"across Australia");
+  document.getElementById("count").textContent=dated+" carols nights and services "+where;
+  if(!list.length){res.append(el("div",{class:"empty"},[el("p",{text:"We haven't found a listing there yet. Try your nearest capital city, or chat with us and we'll find a welcoming church near you."})]));return;}
+  let cur=null,grid=null;
+  list.forEach(s=>{const key=s.date||"tba";if(key!==cur){cur=key;res.append(el("h2",{class:"day",text:s.date?dayLabel(s.date):"Times still to be announced"}));grid=el("div",{class:"list"});res.append(grid);}grid.append(card(s));});
+}
+
+function renderHelp(){
+  const box=document.getElementById("helpActions");box.replaceChildren();
+  if(FORM_URL) box.append(el("a",{class:"btn btn-ghost",href:FORM_URL,target:"_blank",rel:"noopener",text:"Leave your details",style:"color:var(--pine-ink);border-color:rgba(243,239,226,.4)"}));
+}
+
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;if(state.q)state.city=null;render();});
+document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();});
+render();renderHelp();
+
+/* Gentle candlelight snow in the hero */
+(function(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=document.getElementById("snow"),x=c.getContext("2d");let w,h,flakes=[];
+  function size(){const r=c.getBoundingClientRect();w=c.width=r.width*devicePixelRatio;h=c.height=r.height*devicePixelRatio;}
+  size();addEventListener("resize",size);
+  for(let i=0;i<60;i++)flakes.push({x:Math.random(),y:Math.random(),r:.6+Math.random()*1.8,s:.0006+Math.random()*.0012,d:Math.random()*6});
+  function tick(t){x.clearRect(0,0,w,h);for(const f of flakes){f.y+=f.s;if(f.y>1.05)f.y=-.05;const px=(f.x+Math.sin(t/2400+f.d)*.01)*w,py=f.y*h;x.beginPath();x.arc(px,py,f.r*devicePixelRatio,0,7);x.fillStyle="rgba(246,226,170,"+(.25+f.r/5)+")";x.fill();}requestAnimationFrame(tick);}
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

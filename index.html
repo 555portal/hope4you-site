@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Find carols nights and Christmas services at welcoming churches across Australia, and chat with the Hope For You team.">
+<link rel="canonical" href="https://hope4you.au/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://hope4you.au/">
 <meta property="og:title" content="Find carols and Christmas services near you">
-<meta property="og:description" content="Free carols nights and Christmas services at welcoming churches in every capital city. Search by suburb or postcode.">
+<meta property="og:description" content="Free carols nights and Christmas services at welcoming churches across Australia. Search by suburb or postcode.">
 <meta property="og:image" content="https://hope4you.au/ads/carols-square.png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1080">
@@ -214,7 +215,7 @@ const SERVICES = [
 const CITIES=["Sydney","Melbourne","Brisbane","Perth","Adelaide","Hobart","Darwin","Canberra","Sunshine Coast"];
 const KINDS=[["all","All"],["carols","Carols"],["eve","Christmas Eve"],["day","Christmas Day"]];
 const state={city:null,kind:"all",q:""};
-try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
+if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
 
 function cityFromPostcode(pc){
   const n=parseInt(pc,10); if(isNaN(n))return null;

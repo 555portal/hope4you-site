@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hope4you.au/sitemap.xml
