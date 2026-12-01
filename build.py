@@ -11,6 +11,14 @@ HEAD = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Find carols nights and Christmas services at welcoming churches across Australia, and chat with the Hope For You team.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hope4you.au/">
+<meta property="og:title" content="Find carols and Christmas services near you">
+<meta property="og:description" content="Free carols nights and Christmas services at welcoming churches in every capital city. Search by suburb or postcode.">
+<meta property="og:image" content="https://hope4you.au/ads/carols-square.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GTD9XWH7EC"></script>
 <script src="/analytics.js"></script>
