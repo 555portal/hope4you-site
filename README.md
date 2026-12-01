@@ -5,3 +5,13 @@ The Hope For You Christmas service finder: carols nights and Christmas services 
 - `index.html` is the whole site (listings are in the `SERVICES` array in the page script).
 - Listings are refreshed daily from the Christmas 2026 services sheet.
 - Hosted on GitHub Pages from the `main` branch.
+
+## Analytics
+
+Google Analytics 4 property "Hope For You (hope4you.au)", measurement ID `G-GTD9XWH7EC`. The tag is in the page head, and `analytics.js` sends these events:
+
+- `chat_click` (channel messenger or instagram, placement hero, help_section or sticky_bar)
+- `help_me_go` (the Messenger button on a listing, with the church in `link_ref`)
+- `select_city`, `search`, `map_click`, `service_details_click`
+
+Rebuild `index.html` after changing the finder source with `python3 build.py <christmas-finder.html>`, so the tag stays in.
