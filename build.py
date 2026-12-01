@@ -13,6 +13,9 @@ HEAD = """<!doctype html>
 <html lang="en-AU">
 <head>
 <meta charset="utf-8">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{desc}">
 <link rel="canonical" href="{url}">
@@ -40,7 +43,18 @@ src = src.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "
 src = src.replace("body{background:var(--bg)", "body{margin:0;background:var(--bg)", 1)
 cities = sum((json.loads(re.search(r"const %s=(\[[^\]]*\]);" % n, src).group(1)) for n in ("MAIN_CITIES", "REGIONAL_CITIES")), [])
 
+BRAND_CSS = ".eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none}"
+
+def brand(html):
+    """Put the H4U badge beside the hero eyebrow. Safe to run twice."""
+    if 'class="eyebrow brand"' in html:
+        return html
+    html = html.replace('<p class="eyebrow">Hope For You',
+        '<p class="eyebrow brand"><img src="/h4u-badge.png" alt="" width="36" height="36">Hope For You', 1)
+    return html.replace("</style>", BRAND_CSS + "\n</style>", 1)
+
 def page(body_src, **kw):
+    body_src = brand(body_src)
     head_end = body_src.index("</style>") + len("</style>")
     out = HEAD.format(**kw) + body_src[:head_end] + "\n</head>\n<body>\n" + body_src[head_end:].lstrip("\n")
     if "</body>" not in out:
