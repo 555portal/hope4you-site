@@ -30,6 +30,7 @@ HEAD = """<!doctype html>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GTD9XWH7EC"></script>
 <script src="/analytics.js"></script>
+<script>window.CITY_NAV=true;</script>
 {extra}"""
 
 def where(c):
@@ -43,14 +44,14 @@ src = src.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "
 src = src.replace("body{background:var(--bg)", "body{margin:0;background:var(--bg)", 1)
 cities = sum((json.loads(re.search(r"const %s=(\[[^\]]*\]);" % n, src).group(1)) for n in ("MAIN_CITIES", "REGIONAL_CITIES")), [])
 
-BRAND_CSS = ".eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none}"
+BRAND_CSS = ".eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none;display:block}.eyebrow.brand .home-link{display:block;line-height:0;border-radius:9px}"
 
 def brand(html):
     """Put the H4U badge beside the hero eyebrow. Safe to run twice."""
     if 'class="eyebrow brand"' in html:
         return html
     html = html.replace('<p class="eyebrow">Hope For You',
-        '<p class="eyebrow brand"><img src="/h4u-badge.png" alt="" width="36" height="36">Hope For You', 1)
+        '<p class="eyebrow brand"><a href="/" class="home-link" aria-label="Hope For You home"><img src="/h4u-badge.png" alt="" width="36" height="36"></a>Hope For You', 1)
     return html.replace("</style>", BRAND_CSS + "\n</style>", 1)
 
 def page(body_src, **kw):

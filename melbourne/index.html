@@ -19,6 +19,7 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-GTD9XWH7EC"></script>
 <script src="/analytics.js"></script>
+<script>window.CITY_NAV=true;</script>
 <script>window.INITIAL_CITY="Melbourne";</script>
 <title>Carols and Christmas services in Melbourne 2026 | Hope For You</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -101,14 +102,14 @@ body{padding-bottom:110px}
 footer{color:var(--muted);font-size:12.5px;padding-block:0 2.5rem}
 footer p{margin:.3rem 0;max-width:42rem}
 @media (prefers-reduced-motion:reduce){.hero canvas{display:none}}
-.eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none}
+.eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none;display:block}.eyebrow.brand .home-link{display:block;line-height:0;border-radius:9px}
 </style>
 </head>
 <body>
 <header class="hero">
   <canvas id="snow" aria-hidden="true"></canvas>
   <div class="wrap">
-    <p class="eyebrow brand"><img src="/h4u-badge.png" alt="" width="36" height="36">Hope For You · Christmas 2026</p>
+    <p class="eyebrow brand"><a href="/" class="home-link" aria-label="Hope For You home"><img src="/h4u-badge.png" alt="" width="36" height="36"></a>Hope For You · Christmas 2026</p>
     <h1>Carols nights and Christmas services in Melbourne</h1>
     <p class="lede">Churches across Australia are opening their doors this Christmas. Search your city, suburb or postcode, and if you'd like, we'll help you go.</p>
     <div class="talk">
@@ -373,7 +374,7 @@ const CITIES=[...MAIN_CITIES,...REGIONAL_CITIES];
 let showMore=false;
 const KINDS=[["all","All"],["carols","Carols"],["eve","Christmas Eve"],["day","Christmas Day"]];
 const state={city:null,kind:"all",q:""};
-if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
+if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else if(!window.CITY_NAV)try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
 
 function cityFromPostcode(pc){
   const n=parseInt(pc,10); if(isNaN(n))return null;
@@ -405,7 +406,7 @@ function goLink(s){
 function renderChips(){
   const box=document.getElementById("cities");box.replaceChildren();
   if(REGIONAL_CITIES.includes(state.city))showMore=true;
-  (showMore?CITIES:MAIN_CITIES).forEach(c=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.city===c),text:c});b.onclick=()=>{state.city=state.city===c?null:c;state.q="";document.getElementById("q").value="";save();render();};box.append(b);});
+  (showMore?CITIES:MAIN_CITIES).forEach(c=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.city===c),text:c});b.onclick=()=>{const nc=state.city===c?null:c;if(window.CITY_NAV){location.href=nc?"/"+nc.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"/":"/";return;}state.city=nc;state.q="";document.getElementById("q").value="";save();render();};box.append(b);});
   const m=el("button",{type:"button",class:"chip more","aria-expanded":String(showMore),text:showMore?"Fewer cities":"More cities +"});m.onclick=()=>{showMore=!showMore;if(!showMore&&REGIONAL_CITIES.includes(state.city)){state.city=null;save();}render();};box.append(m);
   const kb=document.getElementById("kinds");kb.replaceChildren();
   KINDS.forEach(([k,l])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.kind===k),text:l});b.onclick=()=>{state.kind=k;render();};kb.append(b);});
