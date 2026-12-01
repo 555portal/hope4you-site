@@ -38,7 +38,7 @@ def slug(c):
 src = open(sys.argv[1], encoding="utf-8").read()
 src = src.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "")
 src = src.replace("body{background:var(--bg)", "body{margin:0;background:var(--bg)", 1)
-cities = json.loads(re.search(r"const CITIES=(\[[^\]]*\]);", src).group(1))
+cities = sum((json.loads(re.search(r"const %s=(\[[^\]]*\]);" % n, src).group(1)) for n in ("MAIN_CITIES", "REGIONAL_CITIES")), [])
 
 def page(body_src, **kw):
     head_end = body_src.index("</style>") + len("</style>")

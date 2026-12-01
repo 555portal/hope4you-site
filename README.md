@@ -18,4 +18,4 @@ Rebuild `index.html` after changing the finder source with `python3 build.py <ch
 
 ## City pages
 
-`build.py` also writes a page for every city in the finder's `CITIES` list (for example `/brisbane/`), with its own title and description and that city preselected, plus `sitemap.xml` and `robots.txt`. Add a city to `CITIES` in the finder source and rebuild; its page appears automatically.
+`build.py` also writes a page for every city in the finder's `MAIN_CITIES` and `REGIONAL_CITIES` lists (for example `/brisbane/`), with its own title and description and that city preselected, plus `sitemap.xml` and `robots.txt`. Add a city to one of those lists in the finder source and rebuild; its page appears automatically.

@@ -25,7 +25,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) {
-      var chip = e.target.closest && e.target.closest('#cities .chip');
+      var chip = e.target.closest && e.target.closest('#cities .chip:not(.more)');
       if (chip) send('select_city', { city: chip.textContent.trim() });
       return;
     }

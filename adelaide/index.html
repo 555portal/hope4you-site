@@ -57,6 +57,7 @@ main{padding-block:1.5rem 3rem}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:1rem}
 .count{color:var(--muted);font-size:14px;margin:0}
 .kinds{display:flex;gap:6px;flex-wrap:wrap}
+.chip.more{border-style:dashed}
 .kinds .chip{border-color:var(--line);color:var(--ink);background:var(--chip)}
 .kinds .chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink);border-color:var(--chip-on)}
 .day{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:1.6rem 0 .6rem;display:flex;align-items:center;gap:10px}
@@ -207,13 +208,56 @@ const SERVICES = [
 ["Darwin",null,"","Carol service and Christmas services","Christ Church Cathedral","Anglican","Christ Church Cathedral","Darwin City","TBA","","https://www.ntanglican.org.au/news/2024-christmas-in-the-nt-75kfl"],
 ["Darwin",null,"","Christmas services","St Peter's Nightcliff","Anglican","St Peter's Anglican Church","Nightcliff","TBA","","https://www.ntanglican.org.au/news/2024-christmas-in-the-nt-75kfl"],
 ["Darwin",null,"","Christmas services","Darwin Memorial Uniting Church","Uniting","78 Smith Street","Darwin City","TBA","","https://ns.uca.org.au/?p=78"],
+["Gold Coast","2026-12-10","5pm","Carols on the Lawn","Sanctuary Cove","Community","Masthead Way","Sanctuary Cove","Confirmed","5pm to 8pm, with a Christmas market","https://experiencegoldcoast.com/blog/christmas-markets-carols-and-festive-fun"],
+["Gold Coast","2026-12-13","5.30pm","Cooly Carols","City of Gold Coast","Community","Queen Elizabeth Park, 60 Marine Parade","Coolangatta","Confirmed","Free. Santa and fireworks","https://experiencegoldcoast.com/events/cooly-carols"],
+["Gold Coast","2026-12-19","5.30pm","Southport Community Carols","Southport community","Community","1 Griffith Way","Southport","Confirmed","Also Sun 20 Dec. Pre-show from 4pm","https://experiencegoldcoast.com/blog/christmas-markets-carols-and-festive-fun"],
+["Gold Coast","2026-12-20","5pm","Currumbin Community Christmas Carols","Currumbin community","Community","59 Galleon Way","Currumbin","Confirmed","5pm to 7.30pm","https://experiencegoldcoast.com/blog/christmas-markets-carols-and-festive-fun"],
+["Newcastle","2026-12-12","4pm","Christmas Carols Celebration","Belair Baptist Church","Baptist","130 Garden Grove Parade","Adamstown","Confirmed","Free. Kids' activities and live music","https://newywithkids.com.au/christmas-carols-newcastle-the-hunter/"],
+["Newcastle","2026-12-13","6pm","Christmas Carols","Charlestown Presbyterian Church","Presbyterian","16 Smart Street","Charlestown","Confirmed","Free. Carols, food and a short Christmas message","https://newywithkids.com.au/christmas-carols-newcastle-the-hunter/"],
+["Newcastle","2026-12-13","5.30pm","Carols Under the Stars","Gateway Presbyterian Church","Presbyterian","43 Gan Gan Road","Anna Bay","Confirmed","Free. Main program 7.30pm, live nativity","https://newywithkids.com.au/christmas-carols-newcastle-the-hunter/"],
+["Newcastle","2026-12-20","5pm","Lambton Park Carols","Hunter Bible Church","Non-denominational","Lambton Park","Lambton","Confirmed","Free. Carols 7pm, fireworks 9pm","https://newywithkids.com.au/christmas-carols-newcastle-the-hunter/"],
+["Newcastle","2026-12-24","5pm","Christmas Eve family service","Christ Church Cathedral","Anglican","52 Church Street","Newcastle","Check","Usually 5pm. Carols and the Christmas story","https://newcastleanglican.org.au/?p=36269"],
+["Central Coast","2026-12-24","6pm","Carols in the Park","The Greens The Entrance","Community","Memorial Park, Marine Parade","The Entrance","Check","Usually Christmas Eve, 6pm to 9pm. Free, Santa and fireworks","https://www.lovecentralcoast.com/node/44372"],
+["Central Coast",null,"5.30pm","Wyong Community Christmas Carols","Wyong community","Community","Wyong High School, Alison Road","Wyong","Check","Usually mid-December. Free, fireworks","https://www.lovecentralcoast.com/events/wyong-community-christmas-carols"],
+["Wollongong",null,"6pm","Combined Churches Carols in the Burgh","Helensburgh combined churches","Non-denominational","Corner Park Avenue and Blackwell Street","Helensburgh","Check","Usually early December. Free, fireworks","https://www.visitwollongong.com.au/event/combined-churches-carols-in-the-burgh/"],
+["Wollongong",null,"10.30am","Christmas Celebration","The Salvation Army Wollongong","Salvation Army","Osborne Park, 1 Cliff Road","Wollongong","Check","Usually mid-December. Carols 12.30pm. Free","https://www.visitwollongong.com.au/event/christmas-celebration"],
+["Geelong",null,"5pm","Christmas Carols","Hillsong Geelong","Pentecostal","178 Pakington Street","Geelong West","Check","Usually early December. Family festival from 3pm","https://www.hillsong.com/australia/geelong"],
+["Geelong","2026-12-24","5pm","Christmas Eve Lessons and Carols","Geelong Lutheran Mission","Lutheran","35 Noble Street","Newtown","Check","","https://www.lutheranmissionaustralia.org.au/worship/geelong-lutheran-mission-christmas-eve-lessons-and-carols"],
+["Geelong","2026-12-25","10am","Christmas Day","Hillsong Geelong","Pentecostal","178 Pakington Street","Geelong West","Check","","https://www.hillsong.com/australia/geelong"],
+["Townsville","2026-12-06","4pm","Carols by Candlelight","Townsville City Council","Community","Riverway Complex, 20 Village Boulevard","Thuringowa Central","Confirmed","Free. 4pm to 8pm","https://whatson.townsville.qld.gov.au/events/carols-by-candlelight"],
+["Cairns","2026-12-13","6.30pm","Carols in the Park","Cairns Regional Council","Community","Munro Martin Parklands","Cairns","Confirmed","Free. Gates open 4pm","https://www.cairns.qld.gov.au/experience-cairns/events/annual-events/carols-in-the-park"],
+["Cairns",null,"5.30pm","Joy to the World Carols and Fireworks","Cairns churches with CrossPoint Cairns","Non-denominational","Cairns Showgrounds, 120 Mulgrave Road","Parramatta Park","Check","Usually early December","https://www.crosspointcairns.com/events/2025-12-06"],
+["Toowoomba",null,"5pm","Toowoomba Hospice Carols","Toowoomba Hospice","Community","Toowoomba Hospice","Toowoomba","TBA","Free. Bring a picnic rug","https://www.toowoombahospice.org.au/toowoomba-hospice-carols"],
+["Toowoomba","2026-12-08","7pm","Carols by Glow Stick","St Bart's Anglican Church","Anglican","103 Stenner Street","Rangeville","Check","Also Wed 9 Dec. Free","https://www.stbarts.com.au/christmas"],
+["Toowoomba","2026-12-24","6pm, 11pm","Christmas Eve","St Bart's Anglican Church","Anglican","103 Stenner Street","Rangeville","Check","6pm family service, 11pm traditional","https://www.stbarts.com.au/christmas"],
+["Toowoomba","2026-12-25","7.30am, 9.30am","Christmas Day","St Bart's Anglican Church","Anglican","103 Stenner Street","Rangeville","Check","9.30am family carols service","https://www.stbarts.com.au/christmas"],
+["Mackay","2026-12-12","3pm","Northern Beaches Community Christmas Carols","Northern Beaches Lions Club","Community","Bucasia Esplanade","Bucasia","Confirmed","Live music, markets and kids' crafts","https://www.mackay.qld.gov.au/Explore/Community-Christmas-events"],
+["Mackay","2026-12-12","4pm","Beachside Christmas Concert and carols","Grasstree Beach Progress Association","Community","Grasstree Beach foreshore","Grasstree Beach","Confirmed","","https://www.mackay.qld.gov.au/Explore/Community-Christmas-events"],
+["Rockhampton","2026-12-11","7pm","Carols by Candlelight","Rockhampton Regional Council","Community","Pilbeam Theatre, Victoria Parade","Rockhampton","Confirmed","Ticketed. Also Sat 12 Dec","https://www.explorerockhampton.com.au/Whats-On/Carols-by-Candlelight"],
+["Rockhampton","2026-12-12","7pm","Carols by Candlelight","Rockhampton Regional Council","Community","Pilbeam Theatre, Victoria Parade","Rockhampton","Confirmed","Ticketed","https://www.explorerockhampton.com.au/Whats-On/Carols-by-Candlelight"],
+["Bundaberg",null,"3pm","Carols at Hope","Hope Adventist School","Seventh-day Adventist","18 Walters Street","Bundaberg North","Check","Free. Carols from 6pm, then fireworks. Usually early December","https://www.bundaberg.qld.gov.au/Community/Events/Search-event-calendar/Public-Submissions-Events/Carols-at-Hope"],
+["Hervey Bay",null,"4pm, 6.30pm","Hervey Bay Carols by Candlelight","Hervey Bay Christian Ministers Association","Non-denominational","Hervey Bay Baptist Church","Nikenbah","Check","Free tickets. Usually mid-December","https://www.frasercoast.qld.gov.au/events/event/670/hervey-bay-carols-by-candlelight"],
+["Hervey Bay",null,"","Carols in the Village","Hervey Bay Historical Village","Community","Hervey Bay Historical Village and Museum","Scarness","TBA","Santa visit and kids' activities","https://frasercoast.qld.gov.au/events/event/685/carols-in-the-village"],
+["Ballarat","2026-12-19","3pm to 8.30pm","Ballarat Carols by Candlelight","Ballarat Carols by Candlelight Inc","Community","Ballarat Showgrounds and Events Centre","Mount Rowan","Check","Free entry","https://www.visitballarat.com.au/whats-on/ballarat-carols-by-candlelight"],
+["Bendigo",null,"6.30pm","Bendigo Carols by Candlelight","Rotary Club of Bendigo","Community","Rosalind Park","Bendigo","Check","Usually the Sunday before Christmas. Free","https://timesnewsgroup.com.au/bendigotimes/living/christmas-closes-in-as-carols-arrive/"],
+["Launceston",null,"5pm","Carols in the Park","City of Launceston","Community","City Park, 43 Tamar Street","Launceston","Check","Usually the Sunday before Christmas. Free","https://www.launceston.tas.gov.au/Upcoming-Events/City-of-Launceston-Carols-in-the-Park"],
+["Launceston",null,"11am","Launceston City Community Christmas lunch","Launceston community","Community","Launceston Conference Centre","South Launceston","Check","Free Christmas Day lunch. Usually 11am to 2pm","https://www.launceston.tas.gov.au/Upcoming-Events/Launceston-City-Community-Christmas"],
+["Albury-Wodonga",null,"","Albury Carols by Candlelight","AlburyCity","Community","Dean Street","Albury","TBA","Family night with food stalls","https://visitalburywodonga.com/?p=48753"],
+["Albury-Wodonga",null,"6.30pm","Wodonga Carols by Candlelight","Wodonga Brass","Community","Willow Park, Pearce Street","Wodonga","Check","Usually mid-December","https://thelight.org.au/event/wodonga-carols-by-candlelight-50-years/"],
+["Mildura","2026-12-19","","Carols by Candlelight at the Garden of Hope","Garden of Hope Mildura","Community","Garden of Hope, 158 Seventeenth Street","Cabarita","Confirmed","Free. Food for sale","https://www.visitthemurray.com.au/products/carols-by-candlelight-at-the-garden-of-hope-mildura"],
+["Wagga Wagga",null,"","Carols by Candlelight","Wagga Wagga City Council","Community","Victory Memorial Gardens","Wagga Wagga","Check","Usually early December","https://wagga.nsw.gov.au/community/annual-events/wagga-christmas"],
+["Coffs Harbour","2026-12-19","","Coffs Coast Carols","City of Coffs Harbour","Community","Brelsford Park, 6 Earl Street","Coffs Harbour","Confirmed","Food stalls, Santa and fireworks","https://www.visitnsw.com/destinations/north-coast/coffs-harbour-area/coffs-harbour/events/coffs-coast-carols-brelsford-park"],
+["Bunbury",null,"7pm","Christmas in the City carols","City of Bunbury","Community","Bicentennial Square","Bunbury","Check","Usually mid-December","https://visitbunburygeographe.com.au/?p=58956"],
 ["Canberra","2026-12-05","Pre-show 6.30pm, carols 7pm","The Canberra Times Carols by Candlelight","Music for Canberra","Community","Stage 88, Commonwealth Park","Parkes","Confirmed","","https://events.humanitix.com/carols2026"],
 ["Canberra","2026-12-20","9.30am Braddon, 6.30pm Belconnen","Christmas Sunday","Crossroads Christian Church","Pentecostal","Merici College Auditorium, Wise Street","Braddon","Check","","https://crossroads.org.au/christmas-in-canberra"],
 ["Canberra","2026-12-24","5pm","Christmas Eve: The Clash of the Kings","Crossroads Christian Church","Pentecostal","Merici College Auditorium, Wise Street","Braddon","Check","","https://crossroads.org.au/christmas-in-canberra"],
 ["Canberra","2026-12-25","9.30am","Christmas Day","Crossroads Christian Church","Pentecostal","Merici College Auditorium, Wise Street","Braddon","Check","","https://crossroads.org.au/christmas-in-canberra"]
 ].map(([city,date,time,event,org,trad,venue,suburb,status,note,url],i)=>({id:i,city,date,time,event,org,trad,venue,suburb,status,note,url}));
 
-const CITIES=["Sydney","Melbourne","Brisbane","Perth","Adelaide","Hobart","Darwin","Canberra","Sunshine Coast"];
+const MAIN_CITIES=["Sydney","Melbourne","Brisbane","Perth","Adelaide","Hobart","Darwin","Canberra"];
+const REGIONAL_CITIES=["Gold Coast","Sunshine Coast","Newcastle","Central Coast","Wollongong","Geelong","Townsville","Cairns","Toowoomba","Ballarat","Bendigo","Launceston","Albury-Wodonga","Mackay","Rockhampton","Bunbury","Bundaberg","Coffs Harbour","Hervey Bay","Wagga Wagga","Mildura"];
+const CITIES=[...MAIN_CITIES,...REGIONAL_CITIES];
+let showMore=false;
 const KINDS=[["all","All"],["carols","Carols"],["eve","Christmas Eve"],["day","Christmas Day"]];
 const state={city:null,kind:"all",q:""};
 if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
@@ -222,7 +266,8 @@ function cityFromPostcode(pc){
   const n=parseInt(pc,10); if(isNaN(n))return null;
   if((n>=2600&&n<=2618)||(n>=2900&&n<=2920)) return "Canberra";
   if(n>=800&&n<=999) return "Darwin";
-  if(n>=4550&&n<=4575) return "Sunshine Coast";
+  const R=[[4550,4575,"Sunshine Coast"],[4208,4230,"Gold Coast"],[4270,4275,"Gold Coast"],[2280,2308,"Newcastle"],[2320,2323,"Newcastle"],[2250,2263,"Central Coast"],[2500,2535,"Wollongong"],[3211,3228,"Geelong"],[4810,4819,"Townsville"],[4865,4879,"Cairns"],[4350,4352,"Toowoomba"],[3350,3357,"Ballarat"],[3550,3556,"Bendigo"],[7248,7277,"Launceston"],[2640,2641,"Albury-Wodonga"],[3689,3691,"Albury-Wodonga"],[4740,4751,"Mackay"],[4700,4714,"Rockhampton"],[6229,6236,"Bunbury"],[4670,4670,"Bundaberg"],[2450,2456,"Coffs Harbour"],[4650,4655,"Hervey Bay"],[2650,2652,"Wagga Wagga"],[3496,3505,"Mildura"]];
+  for(const[a,b,c]of R) if(n>=a&&n<=b) return c;
   if(n>=1000&&n<=2999) return "Sydney";
   if(n>=3000&&n<=3999) return "Melbourne";
   if(n>=4000&&n<=4999) return "Brisbane";
@@ -246,7 +291,9 @@ function goLink(s){
 
 function renderChips(){
   const box=document.getElementById("cities");box.replaceChildren();
-  CITIES.forEach(c=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.city===c),text:c});b.onclick=()=>{state.city=state.city===c?null:c;state.q="";document.getElementById("q").value="";save();render();};box.append(b);});
+  if(REGIONAL_CITIES.includes(state.city))showMore=true;
+  (showMore?CITIES:MAIN_CITIES).forEach(c=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.city===c),text:c});b.onclick=()=>{state.city=state.city===c?null:c;state.q="";document.getElementById("q").value="";save();render();};box.append(b);});
+  const m=el("button",{type:"button",class:"chip more","aria-expanded":String(showMore),text:showMore?"Fewer cities":"More cities +"});m.onclick=()=>{showMore=!showMore;if(!showMore&&REGIONAL_CITIES.includes(state.city)){state.city=null;save();}render();};box.append(m);
   const kb=document.getElementById("kinds");kb.replaceChildren();
   KINDS.forEach(([k,l])=>{const b=el("button",{type:"button",class:"chip","aria-pressed":String(state.kind===k),text:l});b.onclick=()=>{state.kind=k;render();};kb.append(b);});
 }
@@ -291,9 +338,9 @@ function render(){
   const list=SERVICES.filter(matches).sort((a,b)=>(a.date||"9999").localeCompare(b.date||"9999")||a.city.localeCompare(b.city));
   const res=document.getElementById("results");res.replaceChildren();
   const dated=list.filter(s=>s.date).length;
-  const where=state.q?("for “"+state.q.trim()+"”"):(state.city?("in "+state.city):"across Australia");
+  const where=state.q?("for “"+state.q.trim()+"”"):(state.city?((/Coast$/.test(state.city)?"on the ":"in ")+state.city):"across Australia");
   document.getElementById("count").textContent=dated+" carols nights and services "+where;
-  if(!list.length){res.append(el("div",{class:"empty"},[el("p",{text:"We haven't found a listing there yet. Try your nearest capital city, or chat with us and we'll find a welcoming church near you."})]));return;}
+  if(!list.length){res.append(el("div",{class:"empty"},[el("p",{text:"We haven't found a listing there yet. Try your nearest city, or chat with us and we'll find a welcoming church near you."})]));return;}
   let cur=null,grid=null;
   list.forEach(s=>{const key=s.date||"tba";if(key!==cur){cur=key;res.append(el("h2",{class:"day",text:s.date?dayLabel(s.date):"Times still to be announced"}));grid=el("div",{class:"list"});res.append(grid);}grid.append(card(s));});
 }
