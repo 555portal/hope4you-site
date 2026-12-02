@@ -42,6 +42,18 @@
     } else if (a.classList.contains('small') && a.closest('.card')) {
       send('service_details_click', { link_url: href });
     }
+    /* Soft church connection (Ben, 2 Dec): someone took a church's details from a listing,
+       by opening its page, its map or asking us to help them go. One event so GA can count people. */
+    var card = a.closest('.card');
+    if (card) {
+      var act = /^https:\/\/(m|ig)\.me\//.test(href) ? 'help_me_go' : /google\.com\/maps/.test(href) ? 'map' : a.classList.contains('small') ? 'church_page' : '';
+      if (act) {
+        var org = card.querySelector('.org'), meta = card.querySelector('.meta span:last-child');
+        send('church_connect', { connect_action: act, church: org ? org.textContent.split(' \u00b7 ')[0].slice(0, 90) : '',
+          suburb: meta ? meta.textContent.split(', ').pop().slice(0, 60) : '' });
+        try { if (window.fbq) fbq('track', 'FindLocation', { content_name: act }); } catch (err) {}
+      }
+    }
   }, true);
 
   /* Search: send what was typed once the person pauses (suburb, postcode or church name). */
