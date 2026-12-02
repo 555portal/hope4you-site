@@ -44,6 +44,78 @@ src = src.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', "
 src = src.replace("body{background:var(--bg)", "body{margin:0;background:var(--bg)", 1)
 cities = sum((json.loads(re.search(r"const %s=(\[[^\]]*\]);" % n, src).group(1)) for n in ("MAIN_CITIES", "REGIONAL_CITIES")), [])
 
+
+OFFSET = {"Brisbane":"+10:00","Gold Coast":"+10:00","Sunshine Coast":"+10:00","Townsville":"+10:00","Cairns":"+10:00","Toowoomba":"+10:00",
+    "Mackay":"+10:00","Rockhampton":"+10:00","Bundaberg":"+10:00","Hervey Bay":"+10:00","Perth":"+08:00","Bunbury":"+08:00",
+    "Adelaide":"+10:30","Darwin":"+09:30"}  # everyone else is on AEDT
+
+def services(src):
+    a = src.index("const SERVICES = [") + len("const SERVICES = [")
+    b = src.index("\n].map", a)
+    return [json.loads(l.rstrip().rstrip(",")) for l in src[a:b].splitlines() if l.strip().startswith("[")]
+
+def first_time(t):
+    m = re.match(r"\s*(\d{1,2})(?:\.(\d{2}))?\s*(am|pm)", t or "")
+    if not m:
+        return None
+    h = int(m.group(1)) % 12 + (12 if m.group(3) == "pm" else 0)
+    return f"{h:02d}:{m.group(2) or '00'}:00"
+
+def events_ld(rows, city, url):
+    items = []
+    for r in rows:
+        c, d, t, ev, org, trad, venue, sub, status, note, link = r
+        if c != city or not status.startswith("Confirmed") or not re.match(r"\d{4}-\d{2}-\d{2}$", d or ""):
+            continue
+        tm = first_time(t)
+        start = f"{d}T{tm}{OFFSET.get(city, '+11:00')}" if tm else d
+        e = {"@type": "Event", "name": f"{ev}, {org}", "startDate": start,
+             "eventStatus": "https://schema.org/EventScheduled",
+             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+             "location": {"@type": "Place", "name": org, "address": {"@type": "PostalAddress",
+                 "streetAddress": venue, "addressLocality": sub, "addressCountry": "AU"}},
+             "organizer": {"@type": "Organization", "name": org, **({"url": link} if link else {})},
+             "isAccessibleForFree": True, "url": url,
+             "description": (note + " " if note else "") + f"{ev} at {org}, {sub}. Times: {t}."}
+        items.append(e)
+    if not items:
+        return ""
+    blob = json.dumps({"@context": "https://schema.org", "@graph": items}, ensure_ascii=False).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{blob}</script>\n'
+
+import html as _h
+from datetime import date as _d
+LIST_CSS = ".alllist{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.alllist summary{cursor:pointer;font-weight:600}.alllist ul{padding-left:1.1rem;margin:.6rem 0 0}.alllist li{margin:.35rem 0;font-size:14px}.alllist .small{display:block}.citylinks{display:flex;flex-wrap:wrap;gap:.4rem .9rem;padding:0;list-style:none}.alllist a{color:var(--ink)}"
+
+def nice_date(d):
+    try:
+        x = _d.fromisoformat(d)
+        return x.strftime("%a %-d %b")
+    except Exception:
+        return "Date to be confirmed"
+
+def static_list(rows, city):
+    mine = sorted([r for r in rows if r[0] == city], key=lambda r: (r[1] or "9999", r[4]))
+    if not mine:
+        return ""
+    e = _h.escape
+    items = []
+    for c, d, t, ev, org, trad, venue, sub, status, note, link in mine:
+        when = nice_date(d) + (f", {t}" if t else "")
+        flag = "" if status.startswith("Confirmed") else " (times to be confirmed)"
+        src = f' <a href="{e(link)}" rel="noopener">Details</a>' if link else ""
+        items.append(f"<li><strong>{e(ev)}</strong>, {e(org)}. {e(when)}{flag}. {e(venue)}{', ' + e(sub) if sub else ''}.{src}</li>")
+    return (f'<details class="alllist"><summary>Full list of carols and Christmas services {where(city)} ({len(mine)})</summary>'
+            f'<ul>{"".join(items)}</ul></details>\n')
+
+def city_links(cities):
+    lis = "".join(f'<li><a href="/{slug(c)}/">{_h.escape(c)}</a></li>' for c in cities)
+    return f'<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks">{lis}</ul></section>\n'
+
+def add_section(body, extra_html):
+    body = body.replace("</style>", LIST_CSS + "\n</style>", 1) if LIST_CSS not in body else body
+    return body.replace("\n</main>", "\n" + extra_html + "</main>", 1)
+
 BRAND_CSS = ".eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none;display:block}.eyebrow.brand .home-link{display:block;line-height:0;border-radius:9px}"
 
 def brand(html):
@@ -62,7 +134,8 @@ def page(body_src, **kw):
         out = out.rstrip("\n") + "\n</body>\n</html>\n"
     return out
 
-home = page(src, url=SITE + "/", extra="",
+rows = services(src)
+home = page(add_section(src, city_links(cities)), url=SITE + "/", extra="",
     desc="Find carols nights and Christmas services at welcoming churches across Australia, and chat with the Hope For You team.",
     og_title="Find carols and Christmas services near you",
     og_desc="Free carols nights and Christmas services at welcoming churches across Australia. Search by suburb or postcode.")
@@ -76,8 +149,9 @@ for c in cities:
                         f"<title>Carols and Christmas services {where(c)} 2026 | Hope For You</title>", 1)
                .replace("<h1>Find a carols night or Christmas service near you</h1>",
                         f"<h1>Carols nights and Christmas services {where(c)}</h1>", 1))
+    body = add_section(body, static_list(rows, c) + city_links(cities))
     html = page(body, url=url,
-        extra=f'<script>window.INITIAL_CITY={json.dumps(c)};</script>\n',
+        extra=f'<script>window.INITIAL_CITY={json.dumps(c)};</script>\n' + events_ld(rows, c, url),
         desc=f"Christmas 2026 carols nights and church services {where(c)}: dates, times and venues at welcoming churches. Free to attend, and we can help you go.",
         og_title=f"Carols and Christmas services {where(c)}",
         og_desc=f"Find a carols night or Christmas service {where(c)} this year. Search by suburb or postcode.")
@@ -90,4 +164,10 @@ today = date.today().isoformat()
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+lines = ["# Hope For You: Christmas carols and services finder (Australia, 2026)", "",
+    "> Free carols nights and Christmas church services across Australia, gathered in one place with dates, times, venues and links to each organiser's page. Run by Hope For You, a ministry of Media Impact International. People can chat with the team on Messenger (https://m.me/hopeforyouau) for help finding a welcoming church.", "",
+    "Times are local to each city. Always check the organiser's linked page before going, as details can change.", "", "## City pages"]
+lines += [f"- [{c}]({SITE}/{slug(c)}/): {sum(1 for r in rows if r[0]==c)} carols nights and Christmas services {where(c)}" for c in cities]
+lines += ["", "## Contact", "- Messenger: https://m.me/hopeforyouau", "- Instagram: https://ig.me/m/hopeforyouau"]
+open("llms.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
 print(f"Built home + {len(cities)} city pages")
