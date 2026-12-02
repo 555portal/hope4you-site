@@ -428,6 +428,10 @@ function kindOf(s){const k=[];if(/carol/i.test(s.event))k.push("carols");if(s.da
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function dayLabel(iso){const [y,m,d]=iso.split("-").map(Number);const wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();return DAYS[wd]+" "+d+" "+MONTHS[m-1];}
+function relLabel(iso){const [y,m,d]=iso.split("-").map(Number),[ty,tm,td]=today.split("-").map(Number);const diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(ty,tm-1,td))/864e5);const wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  if(diff===0)return "Tonight · "+dayLabel(iso);if(diff===1)return "Tomorrow · "+dayLabel(iso);
+  const toSun=(7-new Date(Date.UTC(ty,tm-1,td)).getUTCDay())%7;if((wd===6||wd===0||wd===5)&&diff<=toSun)return "This weekend · "+dayLabel(iso);
+  return dayLabel(iso);}
 
 function el(tag,props={},kids=[]){const e=document.createElement(tag);for(const[k,v]of Object.entries(props)){if(k==="text")e.textContent=v;else if(k==="class")e.className=v;else e.setAttribute(k,v);}for(const c of [].concat(kids))if(c)e.append(c);return e;}
 function safeUrl(u){return /^https:\/\//.test(u)?u:null;}
@@ -490,7 +494,7 @@ function render(){
   document.getElementById("count").textContent=dated+" carols nights and services "+where;
   if(!list.length){res.append(el("div",{class:"empty"},[el("p",{text:"We haven't found a listing there yet. Try your nearest city, or chat with us and we'll find a welcoming church near you."})]));return;}
   let cur=null,grid=null;
-  list.forEach(s=>{const key=s.date||"tba";if(key!==cur){cur=key;res.append(el("h2",{class:"day",text:s.date?dayLabel(s.date):"Times still to be announced"}));grid=el("div",{class:"list"});res.append(grid);}grid.append(card(s));});
+  list.forEach(s=>{const key=s.date||"tba";if(key!==cur){cur=key;res.append(el("h2",{class:"day",text:s.date?relLabel(s.date):"Times still to be announced"}));grid=el("div",{class:"list"});res.append(grid);}grid.append(card(s));});
 }
 
 function renderHelp(){
