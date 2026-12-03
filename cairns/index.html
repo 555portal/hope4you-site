@@ -438,6 +438,7 @@ const KINDS=[["all","All"],["weekend","This weekend"],["carols","Carols"],["eve"
 function weekendRange(){const d=new Date();const dow=d.getDay();const toFri=dow===0?-2:(5-dow);const f=new Date(d);f.setDate(d.getDate()+(dow===6?-1:dow===0?-2:toFri));const su=new Date(f);su.setDate(f.getDate()+2);const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");return [iso(f),iso(su)];}
 const WEEKEND=weekendRange();
 const state={city:null,kind:"all",q:""};
+try{const w=new URLSearchParams(location.search).get("when");if(["weekend","carols","eve","day"].includes(w))state.kind=w;}catch(e){}
 if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else if(!window.CITY_NAV)try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
 
 function cityFromPostcode(pc){
