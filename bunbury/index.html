@@ -432,7 +432,10 @@ const MAIN_CITIES=["Sydney","Melbourne","Brisbane","Perth","Adelaide","Hobart","
 const REGIONAL_CITIES=["Gold Coast","Sunshine Coast","Newcastle","Central Coast","Wollongong","Geelong","Townsville","Cairns","Toowoomba","Ballarat","Bendigo","Launceston","Albury-Wodonga","Mackay","Rockhampton","Bunbury","Bundaberg","Coffs Harbour","Hervey Bay","Wagga Wagga","Mildura"];
 const CITIES=[...MAIN_CITIES,...REGIONAL_CITIES];
 let showMore=false;
-const KINDS=[["all","All"],["carols","Carols"],["eve","Christmas Eve"],["day","Christmas Day"]];
+const KINDS=[["all","All"],["weekend","This weekend"],["carols","Carols"],["eve","Christmas Eve"],["day","Christmas Day"]];
+/* Friday to Sunday of the current week (or the coming one, Monday to Thursday). */
+function weekendRange(){const d=new Date();const dow=d.getDay();const toFri=dow===0?-2:(5-dow);const f=new Date(d);f.setDate(d.getDate()+(dow===6?-1:dow===0?-2:toFri));const su=new Date(f);su.setDate(f.getDate()+2);const iso=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");return [iso(f),iso(su)];}
+const WEEKEND=weekendRange();
 const state={city:null,kind:"all",q:""};
 if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else if(!window.CITY_NAV)try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
 
@@ -450,7 +453,7 @@ function cityFromPostcode(pc){
   if(n>=7000&&n<=7999) return "Hobart";
   return null;
 }
-function kindOf(s){const k=[];if(/carol/i.test(s.event))k.push("carols");if(s.date&&s.date.endsWith("12-24"))k.push("eve");if(s.date&&s.date.endsWith("12-25"))k.push("day");return k;}
+function kindOf(s){const k=[];if(s.date&&s.date>=WEEKEND[0]&&s.date<=WEEKEND[1])k.push("weekend");if(/carol/i.test(s.event))k.push("carols");if(s.date&&s.date.endsWith("12-24"))k.push("eve");if(s.date&&s.date.endsWith("12-25"))k.push("day");return k;}
 const today=(()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");})();
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function dayLabel(iso){const [y,m,d]=iso.split("-").map(Number);const wd=new Date(Date.UTC(y,m-1,d)).getUTCDay();return DAYS[wd]+" "+d+" "+MONTHS[m-1];}
