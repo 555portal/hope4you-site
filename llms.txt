@@ -7,7 +7,7 @@ Times are local to each city. Always check the organiser's linked page before go
 ## City pages
 - [Sydney](https://hope4you.au/sydney/): 34 carols nights and Christmas services in Sydney
 - [Melbourne](https://hope4you.au/melbourne/): 23 carols nights and Christmas services in Melbourne
-- [Brisbane](https://hope4you.au/brisbane/): 29 carols nights and Christmas services in Brisbane
+- [Brisbane](https://hope4you.au/brisbane/): 44 carols nights and Christmas services in Brisbane
 - [Perth](https://hope4you.au/perth/): 31 carols nights and Christmas services in Perth
 - [Adelaide](https://hope4you.au/adelaide/): 11 carols nights and Christmas services in Adelaide
 - [Hobart](https://hope4you.au/hobart/): 12 carols nights and Christmas services in Hobart
