@@ -478,6 +478,8 @@ function renderChips(){
 }
 function save(){try{localStorage.setItem("xmasFinder",JSON.stringify({city:state.city}));}catch(e){}}
 
+/* Suburbs that people know by a wider area name, so a search for the area finds them. */
+const AREAS={"Rothwell":"Redcliffe Peninsula","Clontarf":"Redcliffe Peninsula","Kippa-Ring":"Redcliffe Peninsula","Scarborough":"Redcliffe Peninsula","Margate":"Redcliffe Peninsula","Woody Point":"Redcliffe Peninsula","Newport":"Redcliffe Peninsula","Deception Bay":"Redcliffe Peninsula"};
 function matches(s){
   if(s.date&&s.date<today)return false;
   if(state.kind!=="all"&&!kindOf(s).includes(state.kind))return false;
@@ -485,7 +487,7 @@ function matches(s){
   if(q){
     const pcCity=/^\d{3,4}$/.test(q)?cityFromPostcode(q):null;
     if(pcCity) return s.city===pcCity;
-    return [s.city,s.suburb,s.venue,s.org,s.event].join(" ").toLowerCase().includes(q);
+    return [s.city,s.suburb,s.venue,s.org,s.event,AREAS[s.suburb]||""].join(" ").toLowerCase().includes(q);
   }
   if(state.city) return s.city===state.city;
   return true;
