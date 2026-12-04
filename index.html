@@ -497,6 +497,16 @@ function matches(s){
   return true;
 }
 
+function shareService(s){
+  const slug=s.city.toLowerCase().replace(/[^a-z]+/g,"-").replace(/^-|-$/g,"");
+  const link="https://hope4you.au/"+slug+"/?utm_source=share&utm_medium=friend&utm_campaign=xmas26";
+  const when=[s.date?new Date(s.date+"T12:00:00").toLocaleDateString("en-AU",{weekday:"short",day:"numeric",month:"short"}):"",s.time||""].filter(Boolean).join(", ");
+  const text="Want to come to this with me? "+s.event+(when?" ("+when+")":"")+" at "+s.venue+", "+s.suburb+". More carols and Christmas services near you:";
+  try{window.gtag&&gtag("event","share_click",{church:s.org.slice(0,90),suburb:s.suburb.slice(0,60)});}catch(e){}
+  if(navigator.share){navigator.share({title:s.event,text:text,url:link}).catch(()=>{});return;}
+  window.open("https://wa.me/?text="+encodeURIComponent(text+" "+link),"_blank","noopener");
+}
+
 function card(s){
   const kids=[];
   if(s.status==="TBA") kids.push(el("span",{class:"tag",text:"Times coming soon"}));
@@ -514,6 +524,9 @@ function card(s){
   const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.venue+", "+s.suburb+", Australia");
   acts.append(el("a",{class:"btn btn-ghost",href:maps,target:"_blank",rel:"noopener",text:"Map"}));
   const u=safeUrl(s.url); if(u) acts.append(el("a",{class:"small",href:u,target:"_blank",rel:"noopener",text:"Details"}));
+  const sh=el("button",{class:"btn btn-ghost btn-share",type:"button",text:"Send to a friend"});
+  sh.addEventListener("click",()=>shareService(s));
+  acts.append(sh);
   kids.push(acts);
   return el("article",{class:"card"},kids);
 }
