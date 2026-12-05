@@ -4,6 +4,7 @@
 (async()=>{const slug=new URLSearchParams(location.search).get('img')||'';
 if(!/^[a-z-]+$/.test(slug)||!window.opener){document.getElementById('s').textContent='Nothing to send.';return;}
 const buf=await fetch('/share/'+slug+'.jpg').then(r=>r.arrayBuffer());
-window.opener.postMessage({h4uImg:slug,buf},'https://www.facebook.com');
+const o=new URLSearchParams(location.search).get('o')==='business'?'https://business.facebook.com':'https://www.facebook.com';
+window.opener.postMessage({h4uImg:slug,buf},o);
 document.getElementById('s').textContent='Sent.';setTimeout(()=>window.close(),500);})();
 </script>
