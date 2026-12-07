@@ -105,6 +105,29 @@ footer p{margin:.3rem 0;max-width:42rem}
 @media (prefers-reduced-motion:reduce){.hero canvas{display:none}}
 .eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none;display:block}.eyebrow.brand .home-link{display:block;line-height:0;border-radius:9px}
 .alllist{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.alllist summary{cursor:pointer;font-weight:600}.alllist ul{padding-left:1.1rem;margin:.6rem 0 0}.alllist li{margin:.35rem 0;font-size:14px}.alllist .small{display:block}.citylinks{display:flex;flex-wrap:wrap;gap:.4rem .9rem;padding:0;list-style:none}.alllist a{color:var(--ink)}
+/* design v2 */
+.btn-share svg{width:16px;height:16px;flex:none}
+.actions .small{margin-left:2px}
+@media (max-width:560px){
+ .hero{padding-top:calc(env(safe-area-inset-top,0px) + 1.25rem);padding-bottom:1.1rem}
+ .hero .wrap{display:flex;flex-direction:column}
+ .hero .eyebrow{order:0}.hero h1{order:1;font-size:1.85rem;margin:.35rem 0 .75rem}
+ .hero .search{order:2}.hero .chips{order:3}
+ .hero .lede{order:4;font-size:14px;margin:.9rem 0 .6rem}
+ .hero .talk{order:5;margin:0;gap:6px}
+ .hero .talk-label{display:none}
+ .hero .talk-row{flex-wrap:nowrap;gap:8px}
+ .hero .talk-row .btn-chat{flex:1 1 0;font-size:14px;padding:.6rem .5rem}
+ main{padding-top:1rem}
+ .bar{margin-bottom:.4rem}
+ .kinds{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px 4px;width:calc(100% + 32px);-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+ .kinds::-webkit-scrollbar{display:none}
+ .kinds .chip{flex:none}
+ .day{margin-top:1.2rem}
+ .card{padding:12px 14px}
+ .actions{flex-wrap:nowrap;gap:6px}
+ .actions .btn{padding:.55rem .75rem}
+}
 </style>
 </head>
 <body>
@@ -113,7 +136,7 @@ footer p{margin:.3rem 0;max-width:42rem}
   <div class="wrap">
     <p class="eyebrow brand"><a href="/" class="home-link" aria-label="Hope For You home"><img src="/h4u-badge.png" alt="" width="36" height="36"></a>Hope For You · Christmas 2026</p>
     <h1>Carols nights and Christmas services in Albury-Wodonga</h1>
-    <p class="lede">Churches across Australia are opening their doors this Christmas. Search your city, suburb or postcode, and if you'd like, we'll help you go.</p>
+    <p class="lede">Churches in Albury-Wodonga are opening their doors this Christmas. Search your suburb or postcode, and if you'd like, we'll help you go.</p>
     <div class="talk">
       <p class="talk-label">Want to talk to a real person? Our team is here to chat.</p>
       <div class="talk-row"><a class="btn btn-chat btn-fb" href="https://m.me/hopeforyouau?ref=xmas26-hero" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.8 1.2 5.2 3.2 6.9V22l3.4-1.9c1 .3 2.2.4 3.4.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>Chat on Messenger</a><a class="btn btn-chat btn-ig" href="https://ig.me/m/hopeforyouau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Chat on Instagram</a></div>
@@ -135,7 +158,7 @@ footer p{margin:.3rem 0;max-width:42rem}
 
   <section class="help" id="chat">
     <h2>Not sure where to go? Chat with us</h2>
-    <p>Talk to a real person from Hope For You. We'll find a welcoming church near you and can let them know you're coming.</p>
+    <p>Talk to a real person from Hope For You. We'll help you find a welcoming church near you.</p>
     <div class="talk-row"><a class="btn btn-chat btn-fb" href="https://m.me/hopeforyouau?ref=xmas26-help" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.8 1.2 5.2 3.2 6.9V22l3.4-1.9c1 .3 2.2.4 3.4.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>Chat on Messenger</a><a class="btn btn-chat btn-ig" href="https://ig.me/m/hopeforyouau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Chat on Instagram</a></div>
     <div class="actions" id="helpActions"></div>
   </section>
@@ -615,10 +638,10 @@ function card(s){
   if(g) acts.append(el("a",{class:"btn btn-go",href:g,target:"_blank",rel:"noopener",text:"Help me go"}));
   const maps="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(s.venue+", "+s.suburb+", Australia");
   acts.append(el("a",{class:"btn btn-ghost",href:maps,target:"_blank",rel:"noopener",text:"Map"}));
-  const u=safeUrl(s.url); if(u) acts.append(el("a",{class:"small",href:u,target:"_blank",rel:"noopener",text:"Details"}));
-  const sh=el("button",{class:"btn btn-ghost btn-share",type:"button",text:"Send to a friend"});
+    const sh=el("button",{class:"btn btn-ghost btn-share",type:"button","aria-label":"Send to a friend",text:"Share"});sh.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg>');
   sh.addEventListener("click",()=>shareService(s));
   acts.append(sh);
+  const u=safeUrl(s.url); if(u) acts.append(el("a",{class:"small",href:u,target:"_blank",rel:"noopener",text:"Details"}));
   kids.push(acts);
   return el("article",{class:"card"},kids);
 }
