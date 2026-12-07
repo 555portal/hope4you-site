@@ -49,6 +49,16 @@ OFFSET = {"Brisbane":"+10:00","Gold Coast":"+10:00","Sunshine Coast":"+10:00","T
     "Mackay":"+10:00","Rockhampton":"+10:00","Bundaberg":"+10:00","Hervey Bay":"+10:00","Perth":"+08:00","Bunbury":"+08:00",
     "Adelaide":"+10:30","Darwin":"+09:30"}  # everyone else is on AEDT
 
+# Area pages: a suburb group inside a city, with its own page that opens on a search.
+AREAS = [{"slug": "redcliffe", "name": "Redcliffe", "city": "Brisbane", "q": "Redcliffe",
+          "where": "on the Redcliffe Peninsula",
+          "suburbs": ["Redcliffe", "Clontarf", "Rothwell", "Kippa-Ring", "Scarborough", "Margate", "Woody Point", "Newport"],
+          "desc": "Christmas 2026 carols nights and church services on the Redcliffe Peninsula: Redcliffe, Clontarf, Rothwell, Kippa-Ring and Scarborough. Dates, times and venues at welcoming churches. Free to attend, and we can help you go.",
+          "og_desc": "Find a carols night or Christmas service in Redcliffe, Clontarf, Rothwell, Kippa-Ring or Scarborough this Christmas."}]
+
+def area_rows(rows, a):
+    return [r for r in rows if r[0] == a["city"] and r[7] in a["suburbs"]]
+
 def services(src):
     a = src.index("const SERVICES = [") + len("const SERVICES = [")
     b = src.index("\n].map", a)
@@ -94,7 +104,7 @@ def nice_date(d):
     except Exception:
         return "Date to be confirmed"
 
-def static_list(rows, city):
+def static_list(rows, city, label=None):
     mine = sorted([r for r in rows if r[0] == city], key=lambda r: (r[1] or "9999", r[4]))
     if not mine:
         return ""
@@ -105,12 +115,17 @@ def static_list(rows, city):
         flag = "" if status.startswith("Confirmed") else " (times to be confirmed)"
         src = f' <a href="{e(link)}" rel="noopener">Details</a>' if link else ""
         items.append(f"<li><strong>{e(ev)}</strong>, {e(org)}. {e(when)}{flag}. {e(venue)}{', ' + e(sub) if sub else ''}.{src}</li>")
-    return (f'<details class="alllist"><summary>Full list of carols and Christmas services {where(city)} ({len(mine)})</summary>'
+    return (f'<details class="alllist"><summary>Full list of carols and Christmas services {label or where(city)} ({len(mine)})</summary>'
             f'<ul>{"".join(items)}</ul></details>\n')
 
 def city_links(cities):
-    lis = "".join(f'<li><a href="/{slug(c)}/">{_h.escape(c)}</a></li>' for c in cities)
-    return f'<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks">{lis}</ul></section>\n'
+    links = []
+    for c in cities:
+        links.append((slug(c), c))
+        links += [(a["slug"], a["name"]) for a in AREAS if a["city"] == c]
+    lis = "".join(f'<li><a href="/{s}/">{_h.escape(n)}</a></li>' for s, n in links)
+    ask = '<p class="small">Is your church running carols or a Christmas service? <a href="https://m.me/hopeforyouau?ref=xmas26-church-listing" target="_blank" rel="noopener">Send us the details</a></p>'
+    return f'<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks">{lis}</ul>{ask}</section>\n'
 
 def add_section(body, extra_html):
     body = body.replace("</style>", LIST_CSS + "\n</style>", 1) if LIST_CSS not in body else body
@@ -160,6 +175,21 @@ for c in cities:
     open(f"{s}/index.html", "w", encoding="utf-8").write(html)
     urls.append(url)
 
+for a in AREAS:
+    url = f"{SITE}/{a['slug']}/"
+    mine = area_rows(rows, a)
+    body = (src.replace("<title>Find a Christmas Service</title>",
+                        f"<title>Carols and Christmas services in {a['name']} 2026 | Hope For You</title>", 1)
+               .replace("<h1>Find a carols night or Christmas service near you</h1>",
+                        f"<h1>Carols nights and Christmas services in {a['name']}</h1>", 1))
+    body = add_section(body, static_list([[a["city"]] + r[1:] for r in mine], a["city"], a["where"]) + city_links(cities))
+    html = page(body, url=url,
+        extra=f'<script>window.INITIAL_CITY={json.dumps(a["city"])};window.INITIAL_Q={json.dumps(a["q"])};</script>\n' + events_ld(mine, a["city"], url),
+        desc=a["desc"], og_title=f"Carols and Christmas services {a['where']}", og_desc=a["og_desc"])
+    os.makedirs(a["slug"], exist_ok=True)
+    open(f"{a['slug']}/index.html", "w", encoding="utf-8").write(html)
+    urls.append(url)
+
 today = date.today().isoformat()
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n")
@@ -167,7 +197,11 @@ open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap
 lines = ["# Hope For You: Christmas carols and services finder (Australia, 2026)", "",
     "> Free carols nights and Christmas church services across Australia, gathered in one place with dates, times, venues and links to each organiser's page. Run by Hope For You, a ministry of Media Impact International. People can chat with the team on Messenger (https://m.me/hopeforyouau) for help finding a welcoming church.", "",
     "Times are local to each city. Always check the organiser's linked page before going, as details can change.", "", "## City pages"]
-lines += [f"- [{c}]({SITE}/{slug(c)}/): {sum(1 for r in rows if r[0]==c)} carols nights and Christmas services {where(c)}" for c in cities]
+for c in cities:
+    lines.append(f"- [{c}]({SITE}/{slug(c)}/): {sum(1 for r in rows if r[0]==c)} carols nights and Christmas services {where(c)}")
+    for a in AREAS:
+        if a["city"] == c:
+            lines.append(f"- [{a['name']}]({SITE}/{a['slug']}/): {len(area_rows(rows, a))} carols nights and Christmas services {a['where']} ({', '.join(a['suburbs'][:5])})")
 lines += ["", "## Contact", "- Messenger: https://m.me/hopeforyouau", "- Instagram: https://ig.me/m/hopeforyouau"]
 open("llms.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
-print(f"Built home + {len(cities)} city pages")
+print(f"Built home + {len(cities)} city pages + {len(AREAS)} area pages")
