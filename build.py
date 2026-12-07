@@ -124,7 +124,8 @@ def city_links(cities):
         links.append((slug(c), c))
         links += [(a["slug"], a["name"]) for a in AREAS if a["city"] == c]
     lis = "".join(f'<li><a href="/{s}/">{_h.escape(n)}</a></li>' for s, n in links)
-    return f'<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks">{lis}</ul></section>\n'
+    ask = '<p class="small">Is your church running carols or a Christmas service? <a href="https://m.me/hopeforyouau?ref=xmas26-church-listing" target="_blank" rel="noopener">Send us the details</a></p>'
+    return f'<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks">{lis}</ul>{ask}</section>\n'
 
 def add_section(body, extra_html):
     body = body.replace("</style>", LIST_CSS + "\n</style>", 1) if LIST_CSS not in body else body
