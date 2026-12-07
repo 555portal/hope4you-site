@@ -103,7 +103,6 @@ footer{color:var(--muted);font-size:12.5px;padding-block:0 2.5rem}
 footer p{margin:.3rem 0;max-width:42rem}
 @media (prefers-reduced-motion:reduce){.hero canvas{display:none}}
 .eyebrow.brand{display:flex;align-items:center;gap:.65rem}.eyebrow.brand img{width:36px;height:36px;border-radius:9px;flex:none;display:block}.eyebrow.brand .home-link{display:block;line-height:0;border-radius:9px}
-.alllist{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.alllist summary{cursor:pointer;font-weight:600}.alllist ul{padding-left:1.1rem;margin:.6rem 0 0}.alllist li{margin:.35rem 0;font-size:14px}.alllist .small{display:block}.citylinks{display:flex;flex-wrap:wrap;gap:.4rem .9rem;padding:0;list-style:none}.alllist a{color:var(--ink)}
 /* design v2 */
 .btn-share svg{width:16px;height:16px;flex:none}
 .actions .small{margin-left:2px}
@@ -127,6 +126,7 @@ footer p{margin:.3rem 0;max-width:42rem}
  .actions{flex-wrap:nowrap;gap:6px}
  .actions .btn{padding:.55rem .75rem}
 }
+.alllist{margin-top:1.5rem;border-top:1px solid var(--line);padding-top:1rem}.alllist summary{cursor:pointer;font-weight:600}.alllist ul{padding-left:1.1rem;margin:.6rem 0 0}.alllist li{margin:.35rem 0;font-size:14px}.alllist .small{display:block}.citylinks{display:flex;flex-wrap:wrap;gap:.4rem .9rem;padding:0;list-style:none}.alllist a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -541,6 +541,31 @@ const SERVICES = [
 ["Launceston","2026-12-24","5pm, 11pm","Christmas Eve","Holy Trinity Anglican Church","Anglican","34 Cameron Street","Launceston","Check","5pm family service, 11pm Holy Communion with choir. The parish calls this its usual pattern. Christmas Day 9am","https://htl.org.au/"],
 ["Geelong","2026-12-24","5pm, 11pm","Christmas Eve","St Paul's Anglican Church","Anglican","171-177 LaTrobe Terrace","Geelong","Check","5pm children's service, 11pm midnight Eucharist. Christmas Day 8.30am. Year not shown on the church page","https://www.stpaulsgeelong.org.au/events"],
 ["Rockhampton","2026-12-24","5pm","Christmas Eve Mass","Holy Family Catholic Church","Catholic","Holy Family Church","Norman Gardens","Check","Christmas Day 9am. Year not shown on the parish page","https://rok.catholic.net.au/mass-times/"],
+["Melbourne","2026-12-20","10am","Christmas Service","City on a Hill Melbourne","Non-denominational","Melbourne Town Hall, 90-130 Swanston Street","Melbourne","Confirmed","Christmas service in the Town Hall","https://cityonahill.com.au/christmas"],
+["Melbourne","2026-12-20","9am, 11am","Christmas Celebration Service","City on a Hill Melbourne East","Non-denominational","Phoenix Park Community Centre","Malvern East","Confirmed","Two services, 9am and 11am","https://cityonahill.com.au/christmas"],
+["Melbourne","2026-12-25","9am","Christmas Day Service","City on a Hill Melbourne East","Non-denominational","Phoenix Park Community Centre","Malvern East","Confirmed","","https://cityonahill.com.au/christmas"],
+["Melbourne","2026-12-20","9am, 11am","Christmas Celebration Service","City on a Hill Melbourne West","Non-denominational","266 Ballarat Road","West Footscray","Confirmed","Two services, 9am and 11am","https://cityonahill.com.au/christmas"],
+["Melbourne","2026-12-25","10am","Christmas Day Service","City on a Hill Melbourne West","Non-denominational","266 Ballarat Road","West Footscray","Confirmed","","https://cityonahill.com.au/christmas"],
+["Melbourne","2026-12-20","10am","Christmas Celebration Service","City on a Hill Melbourne Foothills","Non-denominational","Melbourne School of Theology, 5 Burwood Highway","Wantirna","Confirmed","","https://cityonahill.com.au/christmas"],
+["Melbourne","2026-12-20","4pm","Christmas Service","City on a Hill Craigieburn","Non-denominational","Hume Anglican Grammar School","Craigieburn","Confirmed","Check the church's page for which school campus","https://cityonahill.com.au/christmas"],
+["Melbourne","2026-12-25","9.30am","Christmas Day Service","City on a Hill Peninsula","Non-denominational","Bayside Christian College, 97 Robinsons Road","Langwarrin South","Confirmed","","https://cityonahill.com.au/christmas"],
+["Adelaide","2026-12-12","4pm","Carols Service","St Philip's Anglican Church","Anglican","St Philip's Church, 84 Galway Avenue","Broadview","Confirmed","Christmas carols at St Philip's. Date and time confirmed by the church","https://broadviewenfieldchurch.org/"],
+["Gold Coast","2026-12-20","10am","Christmas Service","City on a Hill Gold Coast","Non-denominational","Worongary State School","Worongary","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-20","9am, 11am, 6pm","Christmas Sunday Service","City on a Hill Geelong","Non-denominational","230 McKillop Street","East Geelong","Confirmed","Three services, 9am, 11am and 6pm","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-24","5pm, 8pm, 10pm","Christmas Eve Service","City on a Hill Geelong","Non-denominational","230 McKillop Street","East Geelong","Confirmed","Three services, 5pm, 8pm and 10pm","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-25","9am","Christmas Day Service","City on a Hill Geelong","Non-denominational","230 McKillop Street","East Geelong","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-12","6pm","Christmas Carols","City on a Hill Whittington","Non-denominational","245 Wilsons Road","Whittington","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-20","11am","Christmas Sunday Service","City on a Hill Whittington","Non-denominational","245 Wilsons Road","Whittington","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-25","9.30am","Christmas Day Service","City on a Hill Whittington","Non-denominational","245 Wilsons Road","Whittington","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-20","10am","Christmas Celebration Service","City on a Hill Armstrong Creek","Non-denominational","Oberon High School","Armstrong Creek","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-20","11am","Carols Service","City on a Hill Surf Coast","Non-denominational","4 Lower Duneed Road","Mount Duneed","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-24","6pm","Traditional Christmas Eve Service","City on a Hill Surf Coast","Non-denominational","4 Lower Duneed Road","Mount Duneed","Confirmed","","https://cityonahill.com.au/christmas"],
+["Geelong","2026-12-25","9am","Christmas Day Service","City on a Hill Surf Coast","Non-denominational","4 Lower Duneed Road","Mount Duneed","Confirmed","","https://cityonahill.com.au/christmas"],
+["Ballarat","2026-12-13","10am","Carols Service","City on a Hill Ballarat","Non-denominational","Black Hill Primary School","Black Hill","Confirmed","","https://cityonahill.com.au/christmas"],
+["Ballarat","2026-12-25","9.30am","Christmas Day Service","City on a Hill Ballarat","Non-denominational","Black Hill Primary School","Black Hill","Confirmed","","https://cityonahill.com.au/christmas"],
+["Wollongong","2026-12-20","4pm","Christmas Service","City on a Hill Wollongong","Non-denominational","Lindsay Park Public School","Wollongong","Confirmed","","https://cityonahill.com.au/christmas"],
+["Brisbane","2026-12-20","9am","Christmas Celebration Service","City on a Hill Brisbane","Non-denominational","Brisbane State High School","South Brisbane","Confirmed","","https://cityonahill.com.au/christmas"],
+["Brisbane","2026-12-24","4pm","Traditional Christmas Eve Service","City on a Hill Brisbane","Non-denominational","Brisbane State High School","South Brisbane","Confirmed","4pm to 5pm","https://cityonahill.com.au/christmas"],
 ].map(([city,date,time,event,org,trad,venue,suburb,status,note,url],i)=>({id:i,city,date,time,event,org,trad,venue,suburb,status,note,url}));
 
 const MAIN_CITIES=["Sydney","Melbourne","Brisbane","Perth","Adelaide","Hobart","Darwin","Canberra"];
