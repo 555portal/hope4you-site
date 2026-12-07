@@ -19,3 +19,7 @@ Rebuild `index.html` after changing the finder source with `python3 build.py <ch
 ## City pages
 
 `build.py` also writes a page for every city in the finder's `MAIN_CITIES` and `REGIONAL_CITIES` lists (for example `/brisbane/`), with its own title and description and that city preselected, plus `sitemap.xml` and `robots.txt`. Add a city to one of those lists in the finder source and rebuild; its page appears automatically.
+
+## Area pages
+
+`/redcliffe/` is hand-made from `/brisbane/` (not written by `build.py`): it sets `window.INITIAL_Q="Redcliffe"` so the search box starts on Redcliffe Peninsula listings, and its JSON-LD and full list hold only Redcliffe Peninsula suburbs. Every page supports `window.INITIAL_Q`. If you rebuild with `build.py`, re-make this page and its sitemap, llms.txt and city-link entries.

@@ -137,7 +137,7 @@ footer p{margin:.3rem 0;max-width:42rem}
     <div class="talk-row"><a class="btn btn-chat btn-fb" href="https://m.me/hopeforyouau?ref=xmas26-help" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.4 2 2 6.1 2 11.4c0 2.8 1.2 5.2 3.2 6.9V22l3.4-1.9c1 .3 2.2.4 3.4.4 5.6 0 10-4.1 10-9.4S17.6 2 12 2zm1 12.6-2.6-2.7-5 2.7 5.5-5.8 2.6 2.7 4.9-2.7-5.4 5.8z"/></svg>Chat on Messenger</a><a class="btn btn-chat btn-ig" href="https://ig.me/m/hopeforyouau" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Chat on Instagram</a></div>
     <div class="actions" id="helpActions"></div>
   </section>
-<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks"><li><a href="/sydney/">Sydney</a></li><li><a href="/melbourne/">Melbourne</a></li><li><a href="/brisbane/">Brisbane</a></li><li><a href="/perth/">Perth</a></li><li><a href="/adelaide/">Adelaide</a></li><li><a href="/hobart/">Hobart</a></li><li><a href="/darwin/">Darwin</a></li><li><a href="/canberra/">Canberra</a></li><li><a href="/gold-coast/">Gold Coast</a></li><li><a href="/sunshine-coast/">Sunshine Coast</a></li><li><a href="/newcastle/">Newcastle</a></li><li><a href="/central-coast/">Central Coast</a></li><li><a href="/wollongong/">Wollongong</a></li><li><a href="/geelong/">Geelong</a></li><li><a href="/townsville/">Townsville</a></li><li><a href="/cairns/">Cairns</a></li><li><a href="/toowoomba/">Toowoomba</a></li><li><a href="/ballarat/">Ballarat</a></li><li><a href="/bendigo/">Bendigo</a></li><li><a href="/launceston/">Launceston</a></li><li><a href="/albury-wodonga/">Albury-Wodonga</a></li><li><a href="/mackay/">Mackay</a></li><li><a href="/rockhampton/">Rockhampton</a></li><li><a href="/bunbury/">Bunbury</a></li><li><a href="/bundaberg/">Bundaberg</a></li><li><a href="/coffs-harbour/">Coffs Harbour</a></li><li><a href="/hervey-bay/">Hervey Bay</a></li><li><a href="/wagga-wagga/">Wagga Wagga</a></li><li><a href="/mildura/">Mildura</a></li></ul></section>
+<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks"><li><a href="/sydney/">Sydney</a></li><li><a href="/melbourne/">Melbourne</a></li><li><a href="/brisbane/">Brisbane</a></li><li><a href="/redcliffe/">Redcliffe</a></li><li><a href="/perth/">Perth</a></li><li><a href="/adelaide/">Adelaide</a></li><li><a href="/hobart/">Hobart</a></li><li><a href="/darwin/">Darwin</a></li><li><a href="/canberra/">Canberra</a></li><li><a href="/gold-coast/">Gold Coast</a></li><li><a href="/sunshine-coast/">Sunshine Coast</a></li><li><a href="/newcastle/">Newcastle</a></li><li><a href="/central-coast/">Central Coast</a></li><li><a href="/wollongong/">Wollongong</a></li><li><a href="/geelong/">Geelong</a></li><li><a href="/townsville/">Townsville</a></li><li><a href="/cairns/">Cairns</a></li><li><a href="/toowoomba/">Toowoomba</a></li><li><a href="/ballarat/">Ballarat</a></li><li><a href="/bendigo/">Bendigo</a></li><li><a href="/launceston/">Launceston</a></li><li><a href="/albury-wodonga/">Albury-Wodonga</a></li><li><a href="/mackay/">Mackay</a></li><li><a href="/rockhampton/">Rockhampton</a></li><li><a href="/bunbury/">Bunbury</a></li><li><a href="/bundaberg/">Bundaberg</a></li><li><a href="/coffs-harbour/">Coffs Harbour</a></li><li><a href="/hervey-bay/">Hervey Bay</a></li><li><a href="/wagga-wagga/">Wagga Wagga</a></li><li><a href="/mildura/">Mildura</a></li></ul></section>
 </main>
 
 <footer class="wrap">
@@ -439,7 +439,7 @@ function weekendRange(){const d=new Date();const dow=d.getDay();const toFri=dow=
 const WEEKEND=weekendRange();
 const state={city:null,kind:"all",q:""};
 try{const w=new URLSearchParams(location.search).get("when");if(["tonight","weekend","carols","eve","day"].includes(w))state.kind=w;}catch(e){}
-if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else if(!window.CITY_NAV)try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
+if(window.INITIAL_Q){state.q=window.INITIAL_Q;}else if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else if(!window.CITY_NAV)try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
 
 function cityFromPostcode(pc){
   const n=parseInt(pc,10); if(isNaN(n))return null;
@@ -550,6 +550,7 @@ function renderHelp(){
 
 document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;if(state.q)state.city=null;render();});
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();});
+if(state.q)document.getElementById("q").value=state.q;
 render();renderHelp();
 
 /* Gentle candlelight snow in the hero */

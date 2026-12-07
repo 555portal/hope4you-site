@@ -140,7 +140,7 @@ footer p{margin:.3rem 0;max-width:42rem}
     <div class="actions" id="helpActions"></div>
   </section>
 <details class="alllist"><summary>Full list of carols and Christmas services in Rockhampton (2)</summary><ul><li><strong>Carols by Candlelight</strong>, Rockhampton Regional Council. Fri 11 Dec, 7pm. Pilbeam Theatre, Victoria Parade, Rockhampton. <a href="https://www.explorerockhampton.com.au/Whats-On/Carols-by-Candlelight" rel="noopener">Details</a></li><li><strong>Carols by Candlelight</strong>, Rockhampton Regional Council. Sat 12 Dec, 7pm. Pilbeam Theatre, Victoria Parade, Rockhampton. <a href="https://www.explorerockhampton.com.au/Whats-On/Carols-by-Candlelight" rel="noopener">Details</a></li></ul></details>
-<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks"><li><a href="/sydney/">Sydney</a></li><li><a href="/melbourne/">Melbourne</a></li><li><a href="/brisbane/">Brisbane</a></li><li><a href="/perth/">Perth</a></li><li><a href="/adelaide/">Adelaide</a></li><li><a href="/hobart/">Hobart</a></li><li><a href="/darwin/">Darwin</a></li><li><a href="/canberra/">Canberra</a></li><li><a href="/gold-coast/">Gold Coast</a></li><li><a href="/sunshine-coast/">Sunshine Coast</a></li><li><a href="/newcastle/">Newcastle</a></li><li><a href="/central-coast/">Central Coast</a></li><li><a href="/wollongong/">Wollongong</a></li><li><a href="/geelong/">Geelong</a></li><li><a href="/townsville/">Townsville</a></li><li><a href="/cairns/">Cairns</a></li><li><a href="/toowoomba/">Toowoomba</a></li><li><a href="/ballarat/">Ballarat</a></li><li><a href="/bendigo/">Bendigo</a></li><li><a href="/launceston/">Launceston</a></li><li><a href="/albury-wodonga/">Albury-Wodonga</a></li><li><a href="/mackay/">Mackay</a></li><li><a href="/rockhampton/">Rockhampton</a></li><li><a href="/bunbury/">Bunbury</a></li><li><a href="/bundaberg/">Bundaberg</a></li><li><a href="/coffs-harbour/">Coffs Harbour</a></li><li><a href="/hervey-bay/">Hervey Bay</a></li><li><a href="/wagga-wagga/">Wagga Wagga</a></li><li><a href="/mildura/">Mildura</a></li></ul></section>
+<section class="alllist"><h2>Carols and Christmas services by city</h2><ul class="citylinks"><li><a href="/sydney/">Sydney</a></li><li><a href="/melbourne/">Melbourne</a></li><li><a href="/brisbane/">Brisbane</a></li><li><a href="/redcliffe/">Redcliffe</a></li><li><a href="/perth/">Perth</a></li><li><a href="/adelaide/">Adelaide</a></li><li><a href="/hobart/">Hobart</a></li><li><a href="/darwin/">Darwin</a></li><li><a href="/canberra/">Canberra</a></li><li><a href="/gold-coast/">Gold Coast</a></li><li><a href="/sunshine-coast/">Sunshine Coast</a></li><li><a href="/newcastle/">Newcastle</a></li><li><a href="/central-coast/">Central Coast</a></li><li><a href="/wollongong/">Wollongong</a></li><li><a href="/geelong/">Geelong</a></li><li><a href="/townsville/">Townsville</a></li><li><a href="/cairns/">Cairns</a></li><li><a href="/toowoomba/">Toowoomba</a></li><li><a href="/ballarat/">Ballarat</a></li><li><a href="/bendigo/">Bendigo</a></li><li><a href="/launceston/">Launceston</a></li><li><a href="/albury-wodonga/">Albury-Wodonga</a></li><li><a href="/mackay/">Mackay</a></li><li><a href="/rockhampton/">Rockhampton</a></li><li><a href="/bunbury/">Bunbury</a></li><li><a href="/bundaberg/">Bundaberg</a></li><li><a href="/coffs-harbour/">Coffs Harbour</a></li><li><a href="/hervey-bay/">Hervey Bay</a></li><li><a href="/wagga-wagga/">Wagga Wagga</a></li><li><a href="/mildura/">Mildura</a></li></ul></section>
 </main>
 
 <footer class="wrap">
@@ -442,7 +442,7 @@ function weekendRange(){const d=new Date();const dow=d.getDay();const toFri=dow=
 const WEEKEND=weekendRange();
 const state={city:null,kind:"all",q:""};
 try{const w=new URLSearchParams(location.search).get("when");if(["tonight","weekend","carols","eve","day"].includes(w))state.kind=w;}catch(e){}
-if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else if(!window.CITY_NAV)try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
+if(window.INITIAL_Q){state.q=window.INITIAL_Q;}else if(CITIES.includes(window.INITIAL_CITY))state.city=window.INITIAL_CITY;else if(!window.CITY_NAV)try{const s=JSON.parse(localStorage.getItem("xmasFinder")||"{}");if(CITIES.includes(s.city))state.city=s.city;}catch(e){}
 
 function cityFromPostcode(pc){
   const n=parseInt(pc,10); if(isNaN(n))return null;
@@ -553,6 +553,7 @@ function renderHelp(){
 
 document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value;if(state.q)state.city=null;render();});
 document.getElementById("searchForm").addEventListener("submit",e=>{e.preventDefault();});
+if(state.q)document.getElementById("q").value=state.q;
 render();renderHelp();
 
 /* Gentle candlelight snow in the hero */
