@@ -22,4 +22,12 @@ Rebuild `index.html` after changing the finder source with `python3 build.py <ch
 
 ## Area pages
 
-`/redcliffe/` is hand-made from `/brisbane/` (not written by `build.py`): it sets `window.INITIAL_Q="Redcliffe"` so the search box starts on Redcliffe Peninsula listings, and its JSON-LD and full list hold only Redcliffe Peninsula suburbs. Every page supports `window.INITIAL_Q`. If you rebuild with `build.py`, re-make this page and its sitemap, llms.txt and city-link entries.
+Area pages are suburb groups inside a city, set in `AREAS` in `build.py`. `/redcliffe/` is one: it opens on Brisbane with `window.INITIAL_Q="Redcliffe"` so the search box starts on Redcliffe Peninsula listings, and its JSON-LD and full list hold only the suburbs named in `AREAS`. `build.py` writes these pages, their sitemap and llms.txt entries and the city links, so a rebuild keeps them.
+
+## Rebuilding without the scratch file
+
+If the finder source page is not to hand, recover it from the live page:
+
+    python3 tools/extract_source.py index.html /tmp/finder.html
+    # edit the SERVICES rows in /tmp/finder.html
+    python3 build.py /tmp/finder.html
