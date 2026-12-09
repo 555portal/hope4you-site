@@ -54,7 +54,12 @@ AREAS = [{"slug": "redcliffe", "name": "Redcliffe", "city": "Brisbane", "q": "Re
           "where": "on the Redcliffe Peninsula",
           "suburbs": ["Redcliffe", "Clontarf", "Rothwell", "Kippa-Ring", "Scarborough", "Margate", "Woody Point", "Newport"],
           "desc": "Christmas 2026 carols nights and church services on the Redcliffe Peninsula: Redcliffe, Clontarf, Rothwell, Kippa-Ring and Scarborough. Dates, times and venues at welcoming churches. Free to attend, and we can help you go.",
-          "og_desc": "Find a carols night or Christmas service in Redcliffe, Clontarf, Rothwell, Kippa-Ring or Scarborough this Christmas."}]
+          "og_desc": "Find a carols night or Christmas service in Redcliffe, Clontarf, Rothwell, Kippa-Ring or Scarborough this Christmas."},
+         {"slug": "north-shore", "name": "North Shore", "city": "Sydney", "q": "",
+          "where": "on Sydney's North Shore",
+          "suburbs": ["Kirribilli", "Milsons Point", "Neutral Bay", "Balmoral", "Chatswood", "Roseville", "Pymble", "Turramurra", "St Ives", "Wahroonga", "Macquarie Park", "North Ryde"],
+          "desc": "Christmas 2026 carols nights and church services on Sydney's North Shore: Kirribilli, Neutral Bay, Chatswood, Pymble, St Ives, Wahroonga and Macquarie Park. Dates, times and venues at welcoming churches. Free to attend, and we can help you go.",
+          "og_desc": "Find a carols night or Christmas service on Sydney's North Shore this Christmas, from Kirribilli to Wahroonga."}]
 
 def area_rows(rows, a):
     return [r for r in rows if r[0] == a["city"] and r[7] in a["suburbs"]]
