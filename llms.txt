@@ -8,10 +8,10 @@ Times are local to each city. Always check the organiser's linked page before go
 - [Sydney](https://hope4you.au/sydney/): 58 carols nights and Christmas services in Sydney
 - [North Shore](https://hope4you.au/north-shore/): 22 carols nights and Christmas services on Sydney's North Shore (Kirribilli, Milsons Point, Neutral Bay, Balmoral, Chatswood)
 - [Melbourne](https://hope4you.au/melbourne/): 39 carols nights and Christmas services in Melbourne
-- [Brisbane](https://hope4you.au/brisbane/): 52 carols nights and Christmas services in Brisbane
+- [Brisbane](https://hope4you.au/brisbane/): 53 carols nights and Christmas services in Brisbane
 - [Redcliffe](https://hope4you.au/redcliffe/): 19 carols nights and Christmas services on the Redcliffe Peninsula (Redcliffe, Clontarf, Rothwell, Kippa-Ring, Scarborough)
 - [Perth](https://hope4you.au/perth/): 36 carols nights and Christmas services in Perth
-- [Adelaide](https://hope4you.au/adelaide/): 31 carols nights and Christmas services in Adelaide
+- [Adelaide](https://hope4you.au/adelaide/): 32 carols nights and Christmas services in Adelaide
 - [Hobart](https://hope4you.au/hobart/): 15 carols nights and Christmas services in Hobart
 - [Darwin](https://hope4you.au/darwin/): 11 carols nights and Christmas services in Darwin
 - [Canberra](https://hope4you.au/canberra/): 10 carols nights and Christmas services in Canberra
@@ -25,13 +25,13 @@ Times are local to each city. Always check the organiser's linked page before go
 - [Cairns](https://hope4you.au/cairns/): 8 carols nights and Christmas services in Cairns
 - [Toowoomba](https://hope4you.au/toowoomba/): 6 carols nights and Christmas services in Toowoomba
 - [Ballarat](https://hope4you.au/ballarat/): 4 carols nights and Christmas services in Ballarat
-- [Bendigo](https://hope4you.au/bendigo/): 3 carols nights and Christmas services in Bendigo
-- [Launceston](https://hope4you.au/launceston/): 3 carols nights and Christmas services in Launceston
+- [Bendigo](https://hope4you.au/bendigo/): 4 carols nights and Christmas services in Bendigo
+- [Launceston](https://hope4you.au/launceston/): 4 carols nights and Christmas services in Launceston
 - [Albury-Wodonga](https://hope4you.au/albury-wodonga/): 4 carols nights and Christmas services in Albury-Wodonga
 - [Mackay](https://hope4you.au/mackay/): 2 carols nights and Christmas services in Mackay
 - [Rockhampton](https://hope4you.au/rockhampton/): 3 carols nights and Christmas services in Rockhampton
 - [Bunbury](https://hope4you.au/bunbury/): 3 carols nights and Christmas services in Bunbury
-- [Bundaberg](https://hope4you.au/bundaberg/): 2 carols nights and Christmas services in Bundaberg
+- [Bundaberg](https://hope4you.au/bundaberg/): 3 carols nights and Christmas services in Bundaberg
 - [Coffs Harbour](https://hope4you.au/coffs-harbour/): 1 carols nights and Christmas services in Coffs Harbour
 - [Hervey Bay](https://hope4you.au/hervey-bay/): 2 carols nights and Christmas services in Hervey Bay
 - [Wagga Wagga](https://hope4you.au/wagga-wagga/): 1 carols nights and Christmas services in Wagga Wagga
