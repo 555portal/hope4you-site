@@ -4,6 +4,8 @@ Usage: python3 build.py <christmas-finder.html> [extra output path]
 Writes index.html, one page per city at /<city-slug>/ (city preselected,
 own title and description), sitemap.xml and robots.txt.
 """
+import datetime
+import os
 import json, re, sys
 from datetime import date
 
@@ -78,13 +80,24 @@ def first_time(t):
 
 def events_ld(rows, city, url):
     items = []
+    slug = url.rstrip("/").rsplit("/", 1)[-1]
+    img = f"https://hope4you.au/share/{slug}.jpg" if os.path.exists(f"share/{slug}.jpg") else "https://hope4you.au/ads/carols-square.png"
     for r in rows:
         c, d, t, ev, org, trad, venue, sub, status, note, link = r
         if c != city or not status.startswith("Confirmed") or not re.match(r"\d{4}-\d{2}-\d{2}$", d or ""):
             continue
         tm = first_time(t)
         start = f"{d}T{tm}{OFFSET.get(city, '+11:00')}" if tm else d
-        e = {"@type": "Event", "name": f"{ev}, {org}", "startDate": start,
+        if tm:
+            st = datetime.datetime.strptime(f"{d} {tm}", "%Y-%m-%d %H:%M:%S") + datetime.timedelta(minutes=90)
+            end = st.strftime("%Y-%m-%dT%H:%M:%S") + OFFSET.get(city, '+11:00')
+        else:
+            end = d
+        e = {"@type": "Event", "name": f"{ev}, {org}", "startDate": start, "endDate": end,
+             "image": [img],
+             "offers": {"@type": "Offer", "price": 0, "priceCurrency": "AUD", "availability": "https://schema.org/InStock",
+                        "url": url, "validFrom": "2026-11-01"},
+             "performer": {"@type": "PerformingGroup", "name": org},
              "eventStatus": "https://schema.org/EventScheduled",
              "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
              "location": {"@type": "Place", "name": org, "address": {"@type": "PostalAddress",
