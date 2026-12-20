@@ -179,14 +179,14 @@ urls = [SITE + "/"]
 for c in cities:
     s, url = slug(c), f"{SITE}/{slug(c)}/"
     body = (src.replace("<title>Find a Christmas Service</title>",
-                        f"<title>Carols and Christmas services {where(c)} 2026 | Hope For You</title>", 1)
+                        f"<title>Christmas Eve and Christmas Day church services {where(c)} 2026 | Hope For You</title>", 1)
                .replace("<h1>Find a carols night or Christmas service near you</h1>",
-                        f"<h1>Carols nights and Christmas services {where(c)}</h1>", 1))
+                        f"<h1>Christmas Eve and Christmas Day services {where(c)}</h1>", 1))
     body = add_section(body, static_list(rows, c) + city_links(cities))
     html = page(body, url=url,
         extra=f'<script>window.INITIAL_CITY={json.dumps(c)};</script>\n' + events_ld(rows, c, url),
-        desc=f"Christmas 2026 carols nights and church services {where(c)}: dates, times and venues at welcoming churches. Free to attend, and we can help you go.",
-        og_title=f"Carols and Christmas services {where(c)}",
+        desc=f"Christmas Eve (Thu 24 Dec) and Christmas Day (Fri 25 Dec) 2026 church services {where(c)}: times, maps and venues at welcoming churches. Free to attend, and we can help you go.",
+        og_title=f"Christmas Eve and Christmas Day services {where(c)}",
         og_desc=f"Find a carols night or Christmas service {where(c)} this year. Search by suburb or postcode.")
     import os
     os.makedirs(s, exist_ok=True)
@@ -197,9 +197,9 @@ for a in AREAS:
     url = f"{SITE}/{a['slug']}/"
     mine = area_rows(rows, a)
     body = (src.replace("<title>Find a Christmas Service</title>",
-                        f"<title>Carols and Christmas services in {a['name']} 2026 | Hope For You</title>", 1)
+                        f"<title>Christmas Eve and Christmas Day church services in {a['name']} 2026 | Hope For You</title>", 1)
                .replace("<h1>Find a carols night or Christmas service near you</h1>",
-                        f"<h1>Carols nights and Christmas services in {a['name']}</h1>", 1))
+                        f"<h1>Christmas Eve and Christmas Day services in {a['name']}</h1>", 1))
     body = add_section(body, static_list([[a["city"]] + r[1:] for r in mine], a["city"], a["where"]) + city_links(cities))
     html = page(body, url=url,
         extra=f'<script>window.INITIAL_CITY={json.dumps(a["city"])};window.INITIAL_Q={json.dumps(a["q"])};</script>\n' + events_ld(mine, a["city"], url),
