@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /archive/
 Sitemap: https://hope4you.au/sitemap.xml
