@@ -8,7 +8,7 @@ hope4you.au, the year-round home of Hope For You: true stories, Messenger and In
     python3 build.py --preview DIR    # private copy: relative links, no analytics or Meta Pixel
 
 - `data/stories.json`: the story tiles on the homepage. Each needs `stories/<id>.mp4` (720x1280, captions burned in) and `stories/<id>.jpg` (600x720).
-- `data/churches.json`: the churches on the city pages. Leave `address` empty when a church meets in a hired venue.
+- `data/churches.json`: the churches on the city pages. Only ACC churches, Disciple Makers partners and MII partner churches are listed. Leave `address` empty when a church meets in a hired venue.
 - `build.py`: page templates, city list and area pages (Redcliffe, North Shore). It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
 - `site.css`, `site.js`: shared styles, story player and church search.
 

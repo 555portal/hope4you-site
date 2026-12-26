@@ -28,7 +28,7 @@ AREAS = [
      "suburbs": ["Redcliffe", "Clontarf", "Rothwell", "Kippa-Ring", "Scarborough", "Margate", "Woody Point", "Newport"]},
     {"slug": "north-shore", "name": "North Shore", "city": "Sydney", "where": "on Sydney's North Shore",
      "suburbs": ["Kirribilli", "Milsons Point", "Neutral Bay", "Balmoral", "Chatswood", "Roseville", "Pymble", "Turramurra",
-                 "St Ives", "Wahroonga", "Macquarie Park", "North Ryde"]},
+                 "St Ives", "Wahroonga", "Hornsby", "Willoughby East", "Macquarie Park", "North Ryde"]},
 ]
 churches = json.load(open("data/churches.json", encoding="utf-8"))
 stories = json.load(open("data/stories.json", encoding="utf-8"))
