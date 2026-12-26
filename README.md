@@ -18,10 +18,16 @@ Never delete `googleffcfc88f95591780.html` (Google Search Console verification).
 
 GA4 property "Hope For You (hope4you.au)", `G-GTD9XWH7EC`. `analytics.js` sends:
 
-- `chat_click` (placement hero, story, help_section or sticky_bar), `help_me_go`, `map_click`, `service_details_click` (a church's website link), `church_connect`
-- `select_city`, `search`
+- `chat_click` (channel, placement, link_ref, story), `help_me_go`, `map_click`, `service_details_click` (a church's website link), `church_connect` (connect_action, church, suburb)
+- `search` (search_term, results), `search_no_results`, `search_select` (result), `select_city`
+- `section_view` (stories, chat, church), `menu_click`, `list_church_click` (a church asking to be listed, kept out of `chat_click`)
 
-`site.js` sends `story_play` and `story_complete`. The names shared with Christmas 2026 are unchanged, so existing reports keep working. Messenger links use `ref=web-...` (Christmas used `xmas26-...`).
+`site.js` sends `story_play`, `story_progress` (25, 50, 75 percent), `story_complete`, `story_close` (percent and seconds reached) and `story_error`, each with `story`.
+Every event also carries `content_group` (home or city) and `page_city`. A new parameter only shows in GA reports once it is registered in GA under Admin, Custom definitions.
+
+The Meta Pixel gets PageView, Contact (chat taps), FindLocation (a church's details) and ViewContent (a story, without saying which). Taps on the crisis numbers are deliberately not recorded anywhere.
+
+The names shared with Christmas 2026 are unchanged, so existing reports keep working. Messenger links use `ref=web-...` (Christmas used `xmas26-...`).
 
 ## Bringing the service finder back (Easter)
 

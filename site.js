@@ -18,6 +18,13 @@
   const dlg = $('#player');
   if (dlg && dlg.showModal) {
     const v = $('video', dlg);
+    let marks = [], top = 0;
+    const pct = () => v.duration ? Math.round(100 * top / v.duration) : 0;
+    v.addEventListener('timeupdate', () => {
+      top = Math.max(top, v.currentTime);
+      while (marks.length && pct() >= marks[0]) track('story_progress', { story: dlg.dataset.id, percent: marks.shift() });
+    });
+    v.addEventListener('error', () => { if (v.getAttribute('src')) track('story_error', { story: dlg.dataset.id }); });
     $$('.story').forEach(a => a.addEventListener('click', e => {
       e.preventDefault();
       const id = a.dataset.id;
@@ -27,10 +34,12 @@
       const m = $('.fb', dlg); m.href = m.href.replace(/ref=.*/, 'ref=web-story-' + id);
       dlg.dataset.id = id; dlg.showModal();
       v.play().catch(() => {});
+      marks = [25, 50, 75]; top = 0;
       track('story_play', { story: id });
+      try { window.fbq && window.fbq('track', 'ViewContent', { content_name: 'story' }); } catch (err) {}
     }));
     v.addEventListener('ended', () => track('story_complete', { story: dlg.dataset.id }));
-    dlg.addEventListener('close', () => { v.pause(); v.removeAttribute('src'); v.load(); });
+    dlg.addEventListener('close', () => { track('story_close', { story: dlg.dataset.id, percent: pct(), seconds: Math.round(top) }); v.pause(); v.removeAttribute('src'); v.load(); });
     $('.close', dlg).addEventListener('click', () => dlg.close());
     dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   }
@@ -41,7 +50,7 @@
   const el = (tag, cls, text) => { const x = document.createElement(tag); if (cls) x.className = cls; if (text) x.textContent = text; return x; };
 
   const q = $('#q'), found = $('.found'), form = $('form.search');
-  if (form) form.addEventListener('submit', e => { e.preventDefault(); const a = found && $('a[href]:not([target])', found); if (a) location.href = a.href; else q.blur(); });
+  if (form) form.addEventListener('submit', e => { e.preventDefault(); const a = found && $('a[href]:not([target])', found); if (a) a.click(); else q.blur(); });
 
   /* Home: results under the search box. PLACES is [label, city, page, kind]. */
   if (q && found && window.PLACES) {
