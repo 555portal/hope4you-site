@@ -97,7 +97,7 @@ def foot(ref):
   <div>{LOGO}<p>Hope For You is a ministry of Media Impact International.</p>
   <p><a href="https://www.facebook.com/hopeforyouau" target="_blank" rel="noopener">Facebook</a>, <a href="https://www.instagram.com/hopeforyouau/" target="_blank" rel="noopener">Instagram</a></p></div>
   <div><p>When you tap a chat button, you start a Facebook Messenger or Instagram chat with our team. We only use what you share to talk with you and help you connect with a church.</p>
-  <p>We use Google Analytics and the Meta Pixel to count visits and to show Hope For You ads to people who have visited this site. They record which pages you view and which buttons you tap. Google Analytics also records what you type in the church search.</p>
+  <p>We use Google Analytics and the Meta Pixel to count visits and to show Hope For You ads to people who have visited this site. They record which pages you view and which buttons you tap. Google Analytics also records what you type in the church search and how much of a story you watch.</p>
   <p>Is your church missing, or do its details need fixing? <a href="https://m.me/hopeforyouau?ref=web-church-listing" target="_blank" rel="noopener">Send us the details</a>.</p></div>
 </div></footer>
 <div class="chatbar" role="complementary" aria-label="Chat with our team"><div class="wrap"><p>Want to talk? Message our team.</p>{chat(ref + "-bar", True)}</div></div>
