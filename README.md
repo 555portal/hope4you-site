@@ -1,33 +1,28 @@
 # hope4you-site
 
-The Hope For You Christmas service finder: carols nights and Christmas services at welcoming churches across Australia, with Messenger and Instagram chat buttons to the Hope For You team.
+hope4you.au, the year-round home of Hope For You: true stories, Messenger and Instagram chat, and help finding a church. Hosted on GitHub Pages from `main`.
 
-- `index.html` is the whole site (listings are in the `SERVICES` array in the page script).
-- Listings are refreshed daily from the Christmas 2026 services sheet.
-- Hosted on GitHub Pages from the `main` branch.
+## Build
+
+    python3 build.py                  # writes the live pages in place
+    python3 build.py --preview DIR    # private copy: relative links, no analytics or Meta Pixel
+
+- `data/stories.json`: the story tiles on the homepage. Each needs `stories/<id>.mp4` (720x1280, captions burned in) and `stories/<id>.jpg` (600x720).
+- `data/churches.json`: the churches on the city pages. Leave `address` empty when a church meets in a hired venue.
+- `build.py`: page templates, city list and area pages (Redcliffe, North Shore). It also writes `sitemap.xml`, `robots.txt` and `llms.txt`.
+- `site.css`, `site.js`: shared styles, story player and church search.
+
+Never delete `googleffcfc88f95591780.html` (Google Search Console verification). Keep every city address: people arrive on them from Google.
 
 ## Analytics
 
-Google Analytics 4 property "Hope For You (hope4you.au)", measurement ID `G-GTD9XWH7EC`. The tag is in the page head, and `analytics.js` sends these events:
+GA4 property "Hope For You (hope4you.au)", `G-GTD9XWH7EC`. `analytics.js` sends:
 
-- `chat_click` (channel messenger or instagram, placement hero, help_section or sticky_bar)
-- `help_me_go` (the Messenger button on a listing, with the church in `link_ref`)
-- `select_city`, `search`, `map_click`, `service_details_click`
+- `chat_click` (placement hero, story, help_section or sticky_bar), `help_me_go`, `map_click`, `service_details_click` (a church's website link), `church_connect`
+- `select_city`, `search`
 
-Rebuild `index.html` after changing the finder source with `python3 build.py <christmas-finder.html>`, so the tag stays in.
+`site.js` sends `story_play` and `story_complete`. The names shared with Christmas 2026 are unchanged, so existing reports keep working. Messenger links use `ref=web-...` (Christmas used `xmas26-...`).
 
-## City pages
+## Bringing the service finder back (Easter)
 
-`build.py` also writes a page for every city in the finder's `MAIN_CITIES` and `REGIONAL_CITIES` lists (for example `/brisbane/`), with its own title and description and that city preselected, plus `sitemap.xml` and `robots.txt`. Add a city to one of those lists in the finder source and rebuild; its page appears automatically.
-
-## Area pages
-
-Area pages are suburb groups inside a city, set in `AREAS` in `build.py`. `/redcliffe/` is one: it opens on Brisbane with `window.INITIAL_Q="Redcliffe"` so the search box starts on Redcliffe Peninsula listings, and its JSON-LD and full list hold only the suburbs named in `AREAS`. `build.py` writes these pages, their sitemap and llms.txt entries and the city links, so a rebuild keeps them.
-
-## Rebuilding without the scratch file
-
-If the finder source page is not to hand, recover it from the live page:
-
-    python3 tools/extract_source.py index.html /tmp/finder.html
-    # edit the SERVICES rows in /tmp/finder.html
-    python3 build.py /tmp/finder.html
+The Christmas 2026 finder is in `archive/christmas-2026/`: `finder.html` (source page with all listings), `listings.json` (the 492 listings), and its `build.py` and `tools/`. The live site as it was is commit `fc6a6f6`. The old `build.py` writes to the same addresses as this site, so change its output folder before running it.

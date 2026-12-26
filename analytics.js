@@ -12,6 +12,7 @@
 
   function placement(a) {
     if (a.closest('.chatbar')) return 'sticky_bar';
+    if (a.closest('#player')) return 'story';
     if (a.closest('#chat')) return 'help_section';
     if (a.closest('.talk')) return 'hero';
     if (a.closest('.card')) return 'listing';
@@ -29,6 +30,7 @@
       if (chip) send('select_city', { city: chip.textContent.trim() });
       return;
     }
+    if (a.closest('#cities')) send('select_city', { city: a.textContent.trim() });
     var href = a.href;
     if (/^https:\/\/m\.me\//.test(href)) {
       var where = placement(a);
